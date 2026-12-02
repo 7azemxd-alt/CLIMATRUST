@@ -1,0 +1,205 @@
+/* ==========================================================================
+   CLIMATRUST — Global Design Tokens & Base Styles
+   Three distinct visual identities:
+   1. Landing: Deep orbital space & atmospheric glow
+   2. Visitor Mode: Soft sky-blue & natural daylight minimalism
+   3. News & Insights: Warm editorial broadsheet
+   4. Admin Portal: Dark navy/charcoal command & telemetry
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Shared semantic status */
+  --status-normal: #10b981;
+  --status-warning: #f59e0b;
+  --status-critical: #ef4444;
+  --status-info: #0ea5e9;
+
+  /* Visitor theme */
+  --v-bg: #f3f8fc;
+  --v-surface: #ffffff;
+  --v-surface-soft: #eaf3fa;
+  --v-border: #dce8f2;
+  --v-text: #0f2537;
+  --v-text-muted: #51697d;
+  --v-accent: #0284c7;
+  --v-accent-soft: #e0f2fe;
+  --v-nature: #0d9488;
+
+  /* News editorial theme */
+  --n-bg: #faf9f6;
+  --n-surface: #ffffff;
+  --n-surface-alt: #f3f1ec;
+  --n-border: #e5e0d8;
+  --n-border-strong: #1c1917;
+  --n-text: #1c1917;
+  --n-text-muted: #57534e;
+  --n-accent: #0f4c81;
+  --n-breaking: #b91c1c;
+
+  /* Admin dark telemetry theme */
+  --a-bg: #060b14;
+  --a-bg-elevated: #0b1322;
+  --a-surface: #101a2e;
+  --a-surface-hover: #16233d;
+  --a-border: #1e2d4a;
+  --a-border-bright: #2a3f66;
+  --a-text: #e6eef8;
+  --a-text-muted: #8aa0c2;
+  --a-cyan: #06b6d4;
+  --a-blue: #3b82f6;
+  --a-green: #10b981;
+  --a-orange: #f59e0b;
+  --a-red: #ef4444;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Custom Scrollbars */
+.admin-shell ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.admin-shell ::-webkit-scrollbar-track {
+  background: #080f1d;
+}
+.admin-shell ::-webkit-scrollbar-thumb {
+  background: #233554;
+  border-radius: 4px;
+}
+.admin-shell ::-webkit-scrollbar-thumb:hover {
+  background: #334e7a;
+}
+
+/* Leaflet overrides for smooth integration */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.admin-map-container .leaflet-popup-content-wrapper,
+.admin-map-container .leaflet-popup-tip {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #263653;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.admin-map-container .leaflet-control-zoom a {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #263653 !important;
+}
+
+/* Shared Utility Classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.data-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.data-badge--live {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.admin-shell .data-badge--live {
+  color: #34d399;
+}
+
+.data-badge--demo {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.admin-shell .data-badge--demo {
+  color: #fbbf24;
+}
+
+.data-badge--info {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0284c7;
+  border: 1px solid rgba(14, 165, 233, 0.32);
+}
+
+.admin-shell .data-badge--info {
+  color: #38bdf8;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  animation: ctPulse 2s ease-in-out infinite;
+}
+
+@keyframes ctPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes ctSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: ctSpin 1s linear infinite;
+}

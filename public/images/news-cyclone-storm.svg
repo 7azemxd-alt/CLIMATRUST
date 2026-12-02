@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <radialGradient id="eye" cx="55%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.9"/>
+      <stop offset="22%" stop-color="#e2e8f0" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#94a3b8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#sky)"/>
+  <circle cx="660" cy="330" r="290" fill="url(#eye)"/>
+  <g fill="none" stroke="#e2e8f0" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
+    <path d="M660 220 C790 220 880 310 850 420 C820 520 670 570 540 530"/>
+    <path d="M660 170 C840 170 960 290 920 445 C880 580 680 635 490 580"/>
+    <path d="M660 440 C530 440 440 350 470 240 C500 140 650 90 780 130"/>
+  </g>
+  <text x="56" y="615" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="22" font-weight="600" opacity="0.88">BAROCLINIC CYCLONE SPIRAL · INFRARED CLOUD TOP ANALYSIS</text>
+</svg>

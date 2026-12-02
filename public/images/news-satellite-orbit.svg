@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#164e63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#space)"/>
+  <ellipse cx="600" cy="760" rx="760" ry="340" fill="#082f49" stroke="#38bdf8" stroke-width="4"/>
+  <path d="M260 220 L540 390 L680 390 L940 220" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="545" y="135" width="110" height="44" rx="8" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+  <rect x="425" y="145" width="105" height="24" rx="4" fill="#1e3a8a" stroke="#60a5fa"/>
+  <rect x="670" y="145" width="105" height="24" rx="4" fill="#1e3a8a" stroke="#60a5fa"/>
+  <text x="56" y="615" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="22" font-weight="600" opacity="0.88">LOW-EARTH ORBIT HYPERSPECTRAL METHANE SPECTROMETRY</text>
+</svg>

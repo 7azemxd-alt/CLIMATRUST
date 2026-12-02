@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="hydro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#hydro)"/>
+  <path d="M0 390 Q240 310 490 385 T980 360 T1200 400 L1200 680 L0 680 Z" fill="#0ea5e9" fill-opacity="0.35"/>
+  <path d="M0 460 Q280 410 560 470 T1200 440 L1200 680 L0 680 Z" fill="#0284c7" fill-opacity="0.45"/>
+  <path d="M180 120 C340 240 420 260 610 340 C780 410 920 430 1120 495" fill="none" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" stroke-opacity="0.7"/>
+  <text x="56" y="615" fill="#ecfeff" font-family="Inter, sans-serif" font-size="22" font-weight="600" opacity="0.88">BASIN HYDROLOGY &amp; SOIL MOISTURE RECHARGE OBSERVATION</text>
+</svg>

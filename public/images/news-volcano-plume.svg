@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="volc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="60%" stop-color="#3f3f46"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#volc)"/>
+  <path d="M595 290 C540 200 460 155 370 130 C490 105 640 120 755 185 C675 215 635 245 615 290 Z" fill="#a1a1aa" fill-opacity="0.55"/>
+  <polygon points="280,580 545,295 655,295 920,580" fill="#18181b"/>
+  <ellipse cx="600" cy="295" rx="56" ry="12" fill="#f97316"/>
+  <text x="56" y="615" fill="#fed7aa" font-family="Inter, sans-serif" font-size="22" font-weight="600" opacity="0.88">VOLCANIC ASH PLUME DISPERSION &amp; AVIATION ADVISORY</text>
+</svg>

@@ -1,0 +1,490 @@
+/* ==========================================================================
+   CLIMATRUST — Cinematic Earth-from-Space Landing Page
+   ========================================================================== */
+
+.landing-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 20%, #0a1b38 0%, #040914 60%, #02040a 100%);
+  color: #f8fafc;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Starfield layer */
+.landing-stars,
+.landing-stars-2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 26% 42%, rgba(186, 230, 253, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 58% 28%, rgba(224, 242, 254, 0.65) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 74% 15%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 36%, rgba(186, 230, 253, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 18% 72%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 82% 76%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 93% 61%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 6% 49%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  opacity: 0.75;
+  animation: starDrift 60s linear infinite;
+}
+
+.landing-stars-2 {
+  background-image:
+    radial-gradient(1px 1px at 19% 25%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 34% 64%, rgba(125, 211, 252, 0.5) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 66% 9%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 22%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 49% 51%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  animation: starDrift 95s linear infinite reverse;
+}
+
+@keyframes starDrift {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-20px);
+  }
+}
+
+/* Planetary Horizon & Atmosphere */
+.earth-backdrop {
+  position: absolute;
+  left: 50%;
+  bottom: -48vw;
+  transform: translateX(-50%);
+  width: 118vw;
+  height: 70vw;
+  min-width: 1100px;
+  min-height: 680px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(56, 189, 248, 0.42) 0%, rgba(14, 165, 233, 0.22) 18%, rgba(12, 74, 110, 0.65) 40%, #051225 75%, #020611 100%);
+  box-shadow:
+    0 -14px 65px rgba(56, 189, 248, 0.45),
+    0 -3px 22px rgba(125, 211, 252, 0.75),
+    inset 0 28px 80px rgba(56, 189, 248, 0.35),
+    inset 0 4px 18px rgba(224, 242, 254, 0.55);
+  pointer-events: none;
+  z-index: 0;
+  animation: earthBreath 12s ease-in-out infinite;
+}
+
+.earth-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: -4px 12%;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.85), rgba(34, 211, 238, 0.9), transparent);
+  filter: blur(8px);
+  opacity: 0.75;
+}
+
+.earth-continents {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 32% 18% at 36% 18%, rgba(16, 185, 129, 0.18), transparent 70%),
+    radial-gradient(ellipse 26% 14% at 62% 22%, rgba(52, 211, 153, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 20% at 50% 15%, rgba(255, 255, 255, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  bottom: -44vw;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 128vw;
+  height: 76vw;
+  min-width: 1180px;
+  min-height: 740px;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.22);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes earthBreath {
+  0%, 100% {
+    box-shadow:
+      0 -14px 65px rgba(56, 189, 248, 0.42),
+      0 -3px 22px rgba(125, 211, 252, 0.7),
+      inset 0 28px 80px rgba(56, 189, 248, 0.34);
+  }
+  50% {
+    box-shadow:
+      0 -20px 85px rgba(34, 211, 238, 0.56),
+      0 -4px 28px rgba(186, 230, 253, 0.85),
+      inset 0 32px 92px rgba(56, 189, 248, 0.44);
+  }
+}
+
+/* Header */
+.landing-header {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.landing-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.landing-brand-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f8fafc;
+}
+
+.landing-brand-sub {
+  font-size: 11px;
+  color: #7dd3fc;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.landing-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.landing-nav-link:hover {
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(14, 165, 233, 0.16);
+}
+
+/* Main Content */
+.landing-main {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: #67e8f9;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.landing-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin: 0 0 14px;
+  background: linear-gradient(180deg, #ffffff 10%, #bae6fd 65%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.landing-tagline {
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 400;
+  color: #e2e8f0;
+  max-width: 720px;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.landing-description {
+  font-size: 15px;
+  color: #94a3b8;
+  max-width: 650px;
+  margin: 0 0 40px;
+  line-height: 1.65;
+}
+
+/* Two Main Portal Cards */
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 980px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.portal-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 30px;
+  background: rgba(10, 19, 36, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portal-card:hover {
+  transform: translateY(-4px);
+}
+
+.portal-card--visitor:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 22px 50px rgba(2, 132, 199, 0.22);
+}
+
+.portal-card--admin:hover {
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 22px 50px rgba(6, 182, 212, 0.22);
+}
+
+.portal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.portal-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.portal-icon--visitor {
+  background: rgba(14, 165, 233, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.portal-icon--admin {
+  background: rgba(6, 182, 212, 0.14);
+  color: #22d3ee;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.portal-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+}
+
+.portal-card h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.portal-card p {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0 0 18px;
+  line-height: 1.55;
+}
+
+.portal-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.portal-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #cbd5e1;
+}
+
+.portal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.portal-cta--visitor {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+}
+
+.portal-cta--visitor:hover {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+.portal-cta--admin {
+  background: rgba(15, 23, 42, 0.9);
+  color: #67e8f9;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+.portal-cta--admin:hover {
+  background: rgba(6, 182, 212, 0.18);
+  color: #ffffff;
+}
+
+/* Public News Banner */
+.landing-news-strip {
+  width: 100%;
+  max-width: 980px;
+  border-radius: 18px;
+  padding: 18px 24px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.landing-news-strip-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-news-strip h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 3px;
+  color: #f8fafc;
+}
+
+.landing-news-strip p {
+  font-size: 13px;
+  margin: 0;
+  color: #94a3b8;
+}
+
+.landing-news-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: #faf9f6;
+  color: #1c1917;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.landing-news-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Footer telemetry strip */
+.landing-footer {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 32px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: #94a3b8;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.landing-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.landing-telemetry span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 820px) {
+  .landing-cards {
+    grid-template-columns: 1fr;
+  }
+  .landing-header {
+    padding: 18px 20px;
+  }
+  .landing-main {
+    padding: 16px 20px 36px;
+  }
+}

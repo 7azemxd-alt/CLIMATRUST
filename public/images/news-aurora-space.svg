@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="aur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#aur)"/>
+  <path d="M0 320 C240 140 480 420 740 210 C920 70 1060 220 1200 170 L1200 410 C980 440 780 310 560 450 C340 580 160 390 0 460 Z" fill="#10b981" fill-opacity="0.38"/>
+  <path d="M0 280 C260 190 520 350 780 175 C970 60 1090 190 1200 140" fill="none" stroke="#34d399" stroke-width="5" stroke-opacity="0.7"/>
+  <text x="56" y="615" fill="#d1fae5" font-family="Inter, sans-serif" font-size="22" font-weight="600" opacity="0.88">GEOMAGNETIC SOLAR WIND COUPLING &amp; POLAR AURORA WATCH</text>
+</svg>

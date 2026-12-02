@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07192f"/>
+      <stop offset="50%" stop-color="#0e4d7a"/>
+      <stop offset="100%" stop-color="#137a7f"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="65%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#eab308" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0e4d7a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg)"/>
+  <rect width="1200" height="680" fill="url(#warm)"/>
+  <g stroke="#bae6fd" stroke-opacity="0.18" fill="none" stroke-width="1.5">
+    <path d="M0 180 Q300 120 600 190 T1200 160"/>
+    <path d="M0 240 Q320 180 640 250 T1200 220"/>
+    <path d="M0 300 Q280 250 580 315 T1200 290"/>
+    <path d="M0 370 Q340 310 660 385 T1200 350"/>
+    <path d="M0 440 Q310 390 610 455 T1200 420"/>
+    <path d="M0 510 Q290 465 590 525 T1200 495"/>
+  </g>
+  <circle cx="880" cy="175" r="78" fill="none" stroke="#7dd3fc" stroke-opacity="0.45" stroke-dasharray="6 6" stroke-width="2"/>
+  <circle cx="880" cy="175" r="8" fill="#38bdf8"/>
+  <text x="56" y="615" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="22" font-weight="600" opacity="0.85">OCEAN HEAT ALTIMETRY COMPOSITE · NORTH ATLANTIC &amp; PACIFIC CORRIDOR</text>
+</svg>
