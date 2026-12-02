@@ -15,14 +15,14 @@ import {
 } from 'recharts';
 
 const TOOLTIP_STYLE = {
-  backgroundColor: '#0c1526',
-  border: '1px solid #2a3f66',
+  backgroundColor: 'var(--ct-tooltip-bg)',
+  border: '1px solid var(--ct-tooltip-border)',
   borderRadius: '8px',
-  color: '#e6eef8',
+  color: 'var(--ct-text)',
   fontSize: '12px',
 };
 
-export function AdminAreaChart({ data, xKey, dataKey, name, color = '#06b6d4', height = 240 }) {
+export function AdminAreaChart({ data, xKey, dataKey, name, color = '#43A66C', height = 240 }) {
   return (
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer>
@@ -33,9 +33,9 @@ export function AdminAreaChart({ data, xKey, dataKey, name, color = '#06b6d4', h
               <stop offset="95%" stopColor={color} stopOpacity={0.02} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e2d4a" />
-          <XAxis dataKey={xKey} stroke="#7c93b5" fontSize={11} />
-          <YAxis stroke="#7c93b5" fontSize={11} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--ct-chart-grid)" />
+          <XAxis dataKey={xKey} stroke="var(--ct-chart-axis)" fontSize={11} />
+          <YAxis stroke="var(--ct-chart-axis)" fontSize={11} />
           <Tooltip contentStyle={TOOLTIP_STYLE} />
           <Area type="monotone" dataKey={dataKey} name={name} stroke={color} strokeWidth={2} fill={`url(#grad-${dataKey})`} />
         </AreaChart>
@@ -49,9 +49,9 @@ export function AdminBarChart({ data, xKey, bars = [], height = 240 }) {
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer>
         <BarChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e2d4a" />
-          <XAxis dataKey={xKey} stroke="#7c93b5" fontSize={11} />
-          <YAxis stroke="#7c93b5" fontSize={11} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--ct-chart-grid)" />
+          <XAxis dataKey={xKey} stroke="var(--ct-chart-axis)" fontSize={11} />
+          <YAxis stroke="var(--ct-chart-axis)" fontSize={11} />
           <Tooltip contentStyle={TOOLTIP_STYLE} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           {bars.map((b) => (
@@ -68,9 +68,9 @@ export function AdminMultiLineChart({ data, xKey, lines = [], height = 250 }) {
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer>
         <LineChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e2d4a" />
-          <XAxis dataKey={xKey} stroke="#7c93b5" fontSize={11} />
-          <YAxis stroke="#7c93b5" fontSize={11} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--ct-chart-grid)" />
+          <XAxis dataKey={xKey} stroke="var(--ct-chart-axis)" fontSize={11} />
+          <YAxis stroke="var(--ct-chart-axis)" fontSize={11} />
           <Tooltip contentStyle={TOOLTIP_STYLE} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           {lines.map((l) => (

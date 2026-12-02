@@ -1,10 +1,9 @@
 /* ==========================================================================
-   CLIMATRUST — Global Design Tokens & Base Styles
-   Three distinct visual identities:
-   1. Landing: Deep orbital space & atmospheric glow
-   2. Visitor Mode: Soft sky-blue & natural daylight minimalism
-   3. News & Insights: Warm editorial broadsheet
-   4. Admin Portal: Dark navy/charcoal command & telemetry
+   CLIMATRUST — Unified Botanical Green Design Tokens & Light/Dark Themes
+   Palette:
+     Forest Green:  #123D32 | Deep Emerald: #075747 | Earth Black: #071512
+     Sage Green:    #83A98B | Living Green: #43A66C | Soft Mint:   #DCEFE3
+     Cloud White:   #F5F8F5 | Ocean Teal:   #168C91 | Warning Amber: #E5A63B
    ========================================================================== */
 
 :root {
@@ -13,48 +12,90 @@
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Shared semantic status */
-  --status-normal: #10b981;
-  --status-warning: #f59e0b;
-  --status-critical: #ef4444;
-  --status-info: #0ea5e9;
+  /* Brand Constants */
+  --ct-forest: #123d32;
+  --ct-emerald: #075747;
+  --ct-earth-black: #071512;
+  --ct-sage: #83a98b;
+  --ct-living: #43a66c;
+  --ct-mint: #dcefe3;
+  --ct-cloud: #f5f8f5;
+  --ct-teal: #168c91;
+  --ct-amber: #e5a63b;
+  --ct-critical: #dc2626;
+}
 
-  /* Visitor theme */
-  --v-bg: #f3f8fc;
-  --v-surface: #ffffff;
-  --v-surface-soft: #eaf3fa;
-  --v-border: #dce8f2;
-  --v-text: #0f2537;
-  --v-text-muted: #51697d;
-  --v-accent: #0284c7;
-  --v-accent-soft: #e0f2fe;
-  --v-nature: #0d9488;
+/* Light Mode Tokens (Default Daytime) */
+:root,
+[data-theme='light'] {
+  --ct-bg: #f5f8f5;
+  --ct-bg-elevated: #ffffff;
+  --ct-surface: #ffffff;
+  --ct-surface-soft: #dcefe3;
+  --ct-surface-hover: #ebf5ef;
+  --ct-border: #c5ded0;
+  --ct-border-strong: #123d32;
+  --ct-text: #123d32;
+  --ct-text-secondary: #265446;
+  --ct-text-muted: #507464;
+  --ct-accent: #075747;
+  --ct-accent-2: #168c91;
+  --ct-accent-soft: #dcefe3;
+  --ct-shadow: 0 10px 30px rgba(7, 21, 18, 0.06);
+  --ct-topbar-bg: rgba(245, 248, 245, 0.9);
+  --ct-badge-live-bg: rgba(67, 166, 108, 0.14);
+  --ct-badge-live-fg: #075747;
+  --ct-badge-demo-bg: rgba(229, 166, 59, 0.18);
+  --ct-badge-demo-fg: #8c5a08;
+  --ct-badge-info-bg: rgba(22, 140, 145, 0.14);
+  --ct-badge-info-fg: #0e676b;
 
-  /* News editorial theme */
-  --n-bg: #faf9f6;
-  --n-surface: #ffffff;
-  --n-surface-alt: #f3f1ec;
-  --n-border: #e5e0d8;
-  --n-border-strong: #1c1917;
-  --n-text: #1c1917;
-  --n-text-muted: #57534e;
-  --n-accent: #0f4c81;
-  --n-breaking: #b91c1c;
+  --ct-logo-c: #075747;
+  --ct-logo-meridian: #168c91;
+  --ct-logo-t: #123d32;
+  --ct-logo-panel: #dcefe3;
+  --ct-logo-signal: #43a66c;
 
-  /* Admin dark telemetry theme */
-  --a-bg: #060b14;
-  --a-bg-elevated: #0b1322;
-  --a-surface: #101a2e;
-  --a-surface-hover: #16233d;
-  --a-border: #1e2d4a;
-  --a-border-bright: #2a3f66;
-  --a-text: #e6eef8;
-  --a-text-muted: #8aa0c2;
-  --a-cyan: #06b6d4;
-  --a-blue: #3b82f6;
-  --a-green: #10b981;
-  --a-orange: #f59e0b;
-  --a-red: #ef4444;
+  --ct-chart-grid: #d4e6dc;
+  --ct-chart-axis: #507464;
+  --ct-tooltip-bg: #ffffff;
+  --ct-tooltip-border: #c5ded0;
+}
+
+/* Dark Mode Tokens (Default Nighttime) */
+[data-theme='dark'] {
+  --ct-bg: #071512;
+  --ct-bg-elevated: #0b201b;
+  --ct-surface: #0f2923;
+  --ct-surface-soft: #123d32;
+  --ct-surface-hover: #17493c;
+  --ct-border: #1d4a3e;
+  --ct-border-strong: #43a66c;
+  --ct-text: #eef6f1;
+  --ct-text-secondary: #cde2d5;
+  --ct-text-muted: #83a98b;
+  --ct-accent: #43a66c;
+  --ct-accent-2: #168c91;
+  --ct-accent-soft: rgba(67, 166, 108, 0.16);
+  --ct-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+  --ct-topbar-bg: rgba(7, 21, 18, 0.9);
+  --ct-badge-live-bg: rgba(67, 166, 108, 0.18);
+  --ct-badge-live-fg: #6ee7a8;
+  --ct-badge-demo-bg: rgba(229, 166, 59, 0.18);
+  --ct-badge-demo-fg: #f7c76e;
+  --ct-badge-info-bg: rgba(22, 140, 145, 0.22);
+  --ct-badge-info-fg: #5eead4;
+
+  --ct-logo-c: #43a66c;
+  --ct-logo-meridian: #83a98b;
+  --ct-logo-t: #168c91;
+  --ct-logo-panel: #dcefe3;
+  --ct-logo-signal: #43a66c;
+
+  --ct-chart-grid: #1b4338;
+  --ct-chart-axis: #83a98b;
+  --ct-tooltip-bg: #0b201b;
+  --ct-tooltip-border: #255a4b;
 }
 
 *,
@@ -68,6 +109,9 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-sans);
+  background: var(--ct-bg);
+  color: var(--ct-text);
+  transition: background-color 0.25s ease, color 0.2s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -84,54 +128,152 @@ textarea {
   font-family: inherit;
 }
 
+/* Topographic & Geospatial Subtle Grid Overlay */
+.ct-topo-bg {
+  background-image:
+    linear-gradient(rgba(67, 166, 108, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 166, 108, 0.045) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
 /* Custom Scrollbars */
-.admin-shell ::-webkit-scrollbar {
+[data-theme='dark'] ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
-.admin-shell ::-webkit-scrollbar-track {
-  background: #080f1d;
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #071512;
 }
-.admin-shell ::-webkit-scrollbar-thumb {
-  background: #233554;
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #1d4a3e;
   border-radius: 4px;
 }
-.admin-shell ::-webkit-scrollbar-thumb:hover {
-  background: #334e7a;
+
+/* Theme Selector Component */
+.ct-theme-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-/* Leaflet overrides for smooth integration */
+.ct-theme-pills {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--ct-surface-soft);
+  border: 1px solid var(--ct-border);
+}
+
+.ct-theme-control--glass .ct-theme-pills {
+  background: rgba(7, 21, 18, 0.65);
+  border-color: rgba(131, 169, 139, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.ct-theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--ct-text-muted);
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ct-theme-control--glass .ct-theme-pill {
+  color: #cde2d5;
+}
+
+.ct-theme-pill.active {
+  background: var(--ct-surface);
+  color: var(--ct-accent);
+  box-shadow: 0 2px 6px rgba(7, 21, 18, 0.14);
+}
+
+.ct-theme-control--glass .ct-theme-pill.active {
+  background: #123d32;
+  color: #dcefe3;
+}
+
+.ct-theme-gear {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--ct-border);
+  background: var(--ct-surface);
+  color: var(--ct-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ct-theme-control--glass .ct-theme-gear {
+  background: rgba(7, 21, 18, 0.65);
+  border-color: rgba(131, 169, 139, 0.3);
+  color: #dcefe3;
+}
+
+.ct-theme-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 245px;
+  z-index: 80;
+  padding: 13px;
+  border-radius: 12px;
+  background: var(--ct-surface);
+  color: var(--ct-text);
+  border: 1px solid var(--ct-border);
+  box-shadow: var(--ct-shadow);
+}
+
+.ct-input {
+  background: var(--ct-bg-elevated);
+  color: var(--ct-text);
+  border: 1px solid var(--ct-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.ct-input:focus {
+  border-color: var(--ct-accent);
+}
+
+/* Leaflet Integration */
 .leaflet-container {
   font-family: var(--font-sans);
   z-index: 1;
 }
 
-.admin-map-container .leaflet-popup-content-wrapper,
-.admin-map-container .leaflet-popup-tip {
-  background: #0f172a;
-  color: #e2e8f0;
-  border: 1px solid #263653;
+[data-theme='dark'] .leaflet-popup-content-wrapper,
+[data-theme='dark'] .leaflet-popup-tip {
+  background: #0b201b;
+  color: #eef6f1;
+  border: 1px solid #1d4a3e;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
-.admin-map-container .leaflet-control-zoom a {
-  background: #0f172a !important;
-  color: #e2e8f0 !important;
-  border-color: #263653 !important;
+[data-theme='dark'] .leaflet-control-zoom a {
+  background: #0b201b !important;
+  color: #eef6f1 !important;
+  border-color: #1d4a3e !important;
 }
 
-/* Shared Utility Classes */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+.ct-dark-osm-tiles {
+  filter: invert(100%) hue-rotate(155deg) brightness(86%) contrast(94%) saturate(75%);
 }
 
+/* Badges */
 .data-badge {
   display: inline-flex;
   align-items: center;
@@ -145,33 +287,21 @@ textarea {
 }
 
 .data-badge--live {
-  background: rgba(16, 185, 129, 0.14);
-  color: #059669;
-  border: 1px solid rgba(16, 185, 129, 0.32);
-}
-
-.admin-shell .data-badge--live {
-  color: #34d399;
+  background: var(--ct-badge-live-bg);
+  color: var(--ct-badge-live-fg);
+  border: 1px solid rgba(67, 166, 108, 0.35);
 }
 
 .data-badge--demo {
-  background: rgba(245, 158, 11, 0.14);
-  color: #b45309;
-  border: 1px solid rgba(245, 158, 11, 0.32);
-}
-
-.admin-shell .data-badge--demo {
-  color: #fbbf24;
+  background: var(--ct-badge-demo-bg);
+  color: var(--ct-badge-demo-fg);
+  border: 1px solid rgba(229, 166, 59, 0.4);
 }
 
 .data-badge--info {
-  background: rgba(14, 165, 233, 0.14);
-  color: #0284c7;
-  border: 1px solid rgba(14, 165, 233, 0.32);
-}
-
-.admin-shell .data-badge--info {
-  color: #38bdf8;
+  background: var(--ct-badge-info-bg);
+  color: var(--ct-badge-info-fg);
+  border: 1px solid rgba(22, 140, 145, 0.35);
 }
 
 .pulse-dot {

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ShieldAlert, Lock, Mail, ArrowRight, Info, ArrowLeft } from 'lucide-react';
+import { ShieldAlert, Lock, Mail, ArrowRight, Info, ArrowLeft, Feather, UserPlus } from 'lucide-react';
 import BrandMark from '../../components/common/BrandMark';
+import ThemeSelector from '../../components/common/ThemeSelector';
 import { useAuth } from '../../hooks/useAuth';
 
 export default function AdminLoginPage() {
-  const { isAuthenticated, login } = useAuth();
+  const { isAuthenticated, role, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -17,7 +18,8 @@ export default function AdminLoginPage() {
   const [forgotSent, setForgotSent] = useState(false);
 
   if (isAuthenticated) {
-    const dest = location.state?.from || '/admin';
+    const fallbackDest = role === 'publisher' ? '/publisher' : '/admin';
+    const dest = location.state?.from || fallbackDest;
     return <Navigate to={dest} replace />;
   }
 
@@ -29,28 +31,31 @@ export default function AdminLoginPage() {
       setError(res.error);
       return;
     }
-    const dest = location.state?.from || '/admin';
+    const defaultDest = res.session.role === 'publisher' ? '/publisher' : '/admin';
+    const dest = location.state?.from || defaultDest;
     navigate(dest, { replace: true });
   };
 
   return (
     <div className="admin-login-page">
       <div className="admin-login-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: '#9cb2d3' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18, gap: 10, flexWrap: 'wrap' }}>
+          <Link to="/" className="a-btn" style={{ padding: '6px 11px' }}>
             <ArrowLeft size={14} />
             <span>Back to Entry</span>
           </Link>
-          <span className="data-badge data-badge--demo">Demo Auth Flow</span>
+          <ThemeSelector compact />
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-          <BrandMark size={38} />
+          <BrandMark size={40} />
           <div>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 21, margin: 0, letterSpacing: '0.06em' }}>
-              CLIMATRUST ADMIN
+              CLIMATRUST PORTAL
             </h1>
-            <div style={{ fontSize: 12, color: '#38bdf8' }}>Earth Intelligence Operations Portal</div>
+            <div style={{ fontSize: 12, color: 'var(--ct-accent)', fontWeight: 600 }}>
+              Approved Institutional Admin &amp; News Publisher Sign In
+            </div>
           </div>
         </div>
 
@@ -58,21 +63,51 @@ export default function AdminLoginPage() {
           style={{
             padding: '10px 12px',
             borderRadius: 10,
-            background: 'rgba(6, 182, 212, 0.1)',
-            border: '1px solid rgba(6, 182, 212, 0.3)',
+            background: 'var(--ct-surface-soft)',
+            border: '1px solid var(--ct-border)',
             fontSize: 12,
-            color: '#bae6fd',
+            color: 'var(--ct-text-secondary)',
             lineHeight: 1.5,
-            marginBottom: 20,
+            marginBottom: 16,
             display: 'flex',
             gap: 8,
           }}
         >
-          <Info size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+          <Info size={16} style={{ flexShrink: 0, marginTop: 2, color: 'var(--ct-accent)' }} />
           <span>
-            <strong>Frontend Demonstration Login:</strong> This portal uses a local mock session for UI demonstration.
-            No backend authentication server is connected.
+            <strong>Frontend Demonstration Auth:</strong> Select a pre-approved demo role below, or submit a new
+            institutional application (approval required before access is granted).
           </span>
+        </div>
+
+        {/* Quick-fill Demo Role Switcher */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16 }}>
+          <button
+            type="button"
+            className={`a-btn ${email === 'analyst@climatrust.demo' ? 'a-btn--cyan' : ''}`}
+            onClick={() => {
+              setEmail('analyst@climatrust.demo');
+              setPassword('climatrust-demo');
+              setError('');
+            }}
+            style={{ justifyContent: 'center' }}
+          >
+            <ShieldAlert size={14} />
+            <span>Demo Admin</span>
+          </button>
+          <button
+            type="button"
+            className={`a-btn ${email === 'editor@climatrust.demo' ? 'a-btn--cyan' : ''}`}
+            onClick={() => {
+              setEmail('editor@climatrust.demo');
+              setPassword('climatrust-demo');
+              setError('');
+            }}
+            style={{ justifyContent: 'center' }}
+          >
+            <Feather size={14} />
+            <span>Demo Publisher</span>
+          </button>
         </div>
 
         {error && (
@@ -80,11 +115,11 @@ export default function AdminLoginPage() {
             style={{
               padding: '10px 12px',
               borderRadius: 8,
-              background: 'rgba(239, 68, 68, 0.16)',
-              border: '1px solid rgba(239, 68, 68, 0.45)',
-              color: '#fca5a5',
+              background: 'rgba(220, 38, 38, 0.14)',
+              border: '1px solid rgba(220, 38, 38, 0.4)',
+              color: '#ef4444',
               fontSize: 13,
-              marginBottom: 16,
+              marginBottom: 14,
             }}
           >
             {error}
@@ -93,9 +128,9 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit}>
           <div className="admin-login-field">
-            <label htmlFor="admin-email">Operator Email</label>
+            <label htmlFor="admin-email">Institutional Email</label>
             <div style={{ position: 'relative' }}>
-              <Mail size={15} style={{ position: 'absolute', left: 12, top: 11, color: '#64748b' }} />
+              <Mail size={15} style={{ position: 'absolute', left: 12, top: 11, color: 'var(--ct-text-muted)' }} />
               <input
                 id="admin-email"
                 type="email"
@@ -109,9 +144,9 @@ export default function AdminLoginPage() {
           </div>
 
           <div className="admin-login-field">
-            <label htmlFor="admin-password">Access Password</label>
+            <label htmlFor="admin-password">Password</label>
             <div style={{ position: 'relative' }}>
-              <Lock size={15} style={{ position: 'absolute', left: 12, top: 11, color: '#64748b' }} />
+              <Lock size={15} style={{ position: 'absolute', left: 12, top: 11, color: 'var(--ct-text-muted)' }} />
               <input
                 id="admin-password"
                 type="password"
@@ -130,8 +165,8 @@ export default function AdminLoginPage() {
               alignItems: 'center',
               justifyContent: 'space-between',
               fontSize: 12.5,
-              color: '#9cb2d3',
-              marginBottom: 20,
+              color: 'var(--ct-text-muted)',
+              marginBottom: 18,
             }}
           >
             <label style={{ display: 'inline-flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
@@ -144,7 +179,7 @@ export default function AdminLoginPage() {
                 setForgotOpen(!forgotOpen);
                 setForgotSent(false);
               }}
-              style={{ border: 'none', background: 'transparent', color: '#38bdf8', cursor: 'pointer', fontSize: 12.5 }}
+              style={{ border: 'none', background: 'transparent', color: 'var(--ct-accent)', cursor: 'pointer', fontSize: 12.5, fontWeight: 600 }}
             >
               Forgot password?
             </button>
@@ -155,20 +190,19 @@ export default function AdminLoginPage() {
               style={{
                 padding: 12,
                 borderRadius: 10,
-                background: '#101a2e',
-                border: '1px solid #2a3f66',
+                background: 'var(--ct-bg-elevated)',
+                border: '1px solid var(--ct-border)',
                 marginBottom: 16,
                 fontSize: 12.5,
-                color: '#cbd5e1',
               }}
             >
               {forgotSent ? (
-                <span>Demo reset simulated. Use default credentials: analyst@climatrust.demo / climatrust-demo</span>
+                <span>Demo reset simulated. Approved demo accounts: analyst@climatrust.demo (Admin) or editor@climatrust.demo (Publisher).</span>
               ) : (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                  <span>Simulate password recovery for {email || 'demo account'}?</span>
+                  <span>Simulate password reset for {email || 'account'}?</span>
                   <button type="button" className="a-btn a-btn--cyan" onClick={() => setForgotSent(true)}>
-                    Reset Demo
+                    Send Reset
                   </button>
                 </div>
               )}
@@ -180,11 +214,18 @@ export default function AdminLoginPage() {
             className="a-btn a-btn--primary"
             style={{ width: '100%', justifyContent: 'center', padding: '11px 16px', fontSize: 14 }}
           >
-            <ShieldAlert size={16} />
-            <span>Enter Admin Portal (Demo)</span>
+            <span>Sign In to Approved Portal</span>
             <ArrowRight size={15} />
           </button>
         </form>
+
+        <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--ct-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          <span style={{ fontSize: 12.5, color: 'var(--ct-text-muted)' }}>Need institutional access?</span>
+          <Link to="/apply" className="a-btn a-btn--cyan">
+            <UserPlus size={14} />
+            <span>Request Access / Check Status</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

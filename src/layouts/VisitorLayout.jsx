@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Newspaper, Home, ShieldCheck } from 'lucide-react';
+import { Newspaper, Home, ShieldCheck, Feather } from 'lucide-react';
 import BrandMark from '../components/common/BrandMark';
+import ThemeSelector from '../components/common/ThemeSelector';
 
 export default function VisitorLayout({ children, headerExtra }) {
   return (
@@ -9,22 +10,27 @@ export default function VisitorLayout({ children, headerExtra }) {
       <header className="visitor-header">
         <div className="visitor-header-inner">
           <Link to="/" className="visitor-brand">
-            <BrandMark size={30} />
+            <BrandMark size={32} />
             <span>CLIMATRUST</span>
             <span className="visitor-brand-tag">Visitor Mode</span>
           </Link>
 
           <div className="visitor-header-actions">
+            <ThemeSelector compact />
             {headerExtra}
             <Link to="/news" className="v-btn v-btn--soft">
               <Newspaper size={15} />
-              <span>Environmental News</span>
+              <span>News Desk</span>
+            </Link>
+            <Link to="/apply" className="v-btn">
+              <Feather size={15} />
+              <span>Institutional Access</span>
             </Link>
             <Link to="/admin/login" className="v-btn">
               <ShieldCheck size={15} />
-              <span>Admin</span>
+              <span>Portal Sign In</span>
             </Link>
-            <Link to="/" className="v-btn" title="Back to Landing Screen">
+            <Link to="/" className="v-btn" title="Back to Entry">
               <Home size={15} />
               <span>Home</span>
             </Link>
@@ -35,7 +41,7 @@ export default function VisitorLayout({ children, headerExtra }) {
       <main className="visitor-main">{children}</main>
 
       <footer className="visitor-footer">
-        CLIMATRUST Visitor Mode · Simple local weather &amp; environmental awareness · Approximate regional coordinates only — your exact location is never shown.
+        CLIMATRUST · Monitor. Predict. Protect. · Visitor Mode shows approximate regional weather and public alerts only — exact GPS coordinates are never exposed.
       </footer>
     </div>
   );

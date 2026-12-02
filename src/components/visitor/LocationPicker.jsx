@@ -1,10 +1,17 @@
-import React, { useState } from 'react';
-import { Navigation, Search, MapPin, Loader2, AlertCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Navigation, Search, Map, MapPin, Loader2, AlertCircle } from 'lucide-react';
 import { POPULAR_CITIES } from '../../data/hazardsData';
 import { resolveApproximateRegion, searchCities } from '../../services/weatherService';
+import MapLocationPicker from '../maps/MapLocationPicker';
+
+const QUICK_LOCATIONS = [
+  ...POPULAR_CITIES,
+  { name: 'Alexandria', country: 'Egypt', region: 'Alexandria Governorate', lat: 31.2, lng: 29.92 },
+  { name: 'California (Los Angeles)', country: 'United States', region: 'California', lat: 34.05, lng: -118.24 },
+];
 
 export default function LocationPicker({ onSelectLocation, onCancel, isModal = false }) {
-  const [mode, setMode] = useState('choose'); // 'choose' | 'manual'
+  const [method, setMethod] = useState('search'); // 'geo' | 'search' | 'map'
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState('');
   const [query, setQuery] = useState('');
@@ -12,11 +19,29 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
   const [results, setResults] = useState([]);
   const [searchedOnce, setSearchedOnce] = useState(false);
 
+  // Live autocomplete debounce while typing
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      setResults([]);
+      setSearchedOnce(false);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      setSearching(true);
+      setSearchedOnce(true);
+      const list = await searchCities(trimmed);
+      setResults(list);
+      setSearching(false);
+    }, 320);
+    return () => clearTimeout(timer);
+  }, [query]);
+
   const handleRequestBrowserLocation = () => {
+    setMethod('geo');
     setGeoError('');
     if (!navigator.geolocation) {
-      setGeoError('Your browser does not support location detection. Please select your city manually.');
-      setMode('manual');
+      setGeoError('Your browser does not support location detection. Please search or pick on the map.');
       return;
     }
 
@@ -27,22 +52,20 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
           const region = await resolveApproximateRegion(pos.coords.latitude, pos.coords.longitude);
           onSelectLocation(region);
         } catch {
-          setGeoError('Could not resolve your region. Please choose a city manually.');
-          setMode('manual');
+          setGeoError('Could not resolve your region. Please search or pick a location on the map.');
         } finally {
           setGeoLoading(false);
         }
       },
       () => {
         setGeoLoading(false);
-        setGeoError('Location permission was denied or unavailable. You can search for your city and country below.');
-        setMode('manual');
+        setGeoError('Location permission was denied or unavailable. Choose Search or Pick on Map below.');
       },
       { enableHighAccuracy: false, timeout: 8000 }
     );
   };
 
-  const handleSearch = async (e) => {
+  const handleManualSubmit = async (e) => {
     e.preventDefault();
     if (!query.trim()) return;
     setSearching(true);
@@ -59,7 +82,7 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
       region: c.region || '',
       approxLat: c.approxLat ?? c.lat,
       approxLng: c.approxLng ?? c.lng,
-      source: 'Manual City Selection',
+      source: 'Location Search',
     });
   };
 
@@ -67,10 +90,10 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
     <div className="v-location-gate">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
         <div>
-          <h1>Where would you like to check?</h1>
+          <h1>Select Your Monitoring Region</h1>
           <p>
-            Choose how CLIMATRUST sets your local weather and environmental view. Your exact location is never
-            displayed — we only use your approximate city or region.
+            Choose from three privacy-preserving location methods. CLIMATRUST identifies only your approximate
+            city or region and never exposes exact GPS coordinates publicly.
           </p>
         </div>
         {isModal && onCancel && (
@@ -88,57 +111,70 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
             gap: 10,
             padding: '12px 14px',
             borderRadius: 12,
-            background: '#fffbeb',
-            border: '1px solid #fde68a',
-            color: '#92400e',
+            background: 'rgba(229, 166, 59, 0.16)',
+            border: '1px solid rgba(229, 166, 59, 0.45)',
+            color: 'var(--ct-text)',
             fontSize: 13.5,
             marginBottom: 18,
           }}
         >
-          <AlertCircle size={17} style={{ flexShrink: 0 }} />
+          <AlertCircle size={17} color="#E5A63B" style={{ flexShrink: 0 }} />
           <span>{geoError}</span>
         </div>
       )}
 
-      <div className="v-location-options">
+      {/* Three Selection Options */}
+      <div className="v-location-options-3">
         <button
           type="button"
-          className="v-choice-card"
+          className={`v-choice-card ${method === 'geo' ? 'active' : ''}`}
           onClick={handleRequestBrowserLocation}
           disabled={geoLoading}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#0284c7' }}>
-            {geoLoading ? <Loader2 size={20} className="spin" /> : <Navigation size={20} />}
-            <h3>Allow Browser Location</h3>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--ct-accent)' }}>
+            {geoLoading ? <Loader2 size={19} className="spin" /> : <Navigation size={19} />}
+            <h3>1. Use My Current Location</h3>
           </div>
           <span>
             {geoLoading
-              ? 'Finding your approximate region...'
-              : 'Automatically center on your approximate region without showing exact coordinates.'}
+              ? 'Resolving approximate region...'
+              : 'Request browser permission to detect your approximate region automatically.'}
           </span>
         </button>
 
         <button
           type="button"
-          className="v-choice-card"
-          onClick={() => setMode('manual')}
-          style={mode === 'manual' ? { borderColor: '#0284c7', background: '#f0f9ff' } : undefined}
+          className={`v-choice-card ${method === 'search' ? 'active' : ''}`}
+          onClick={() => setMethod('search')}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#0d9488' }}>
-            <Search size={20} />
-            <h3>Select Location Manually</h3>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--ct-teal)' }}>
+            <Search size={19} />
+            <h3>2. Search for a Location</h3>
           </div>
-          <span>Search for any city and country around the world, or pick a featured city below.</span>
+          <span>Autocomplete global city &amp; region search (e.g., Cairo, Alexandria, Tokyo, California).</span>
+        </button>
+
+        <button
+          type="button"
+          className={`v-choice-card ${method === 'map' ? 'active' : ''}`}
+          onClick={() => setMethod('map')}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--ct-living)' }}>
+            <Map size={19} />
+            <h3>3. Select Directly on Map</h3>
+          </div>
+          <span>Explore an interactive world map, drop a marker anywhere, and confirm the region.</span>
         </button>
       </div>
 
-      {(mode === 'manual' || !isModal) && (
+      {/* Method 2: Autocomplete Worldwide Search */}
+      {method === 'search' && (
         <div>
-          <form className="v-search-box" onSubmit={handleSearch}>
+          <form className="v-search-box" onSubmit={handleManualSubmit}>
             <input
               type="text"
               className="v-search-input"
-              placeholder="Search city or country (e.g., Cairo, London, Tokyo)..."
+              placeholder="Type a city, state, or country (e.g., Cairo, Alexandria, Tokyo, California)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -149,8 +185,8 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
           </form>
 
           {searchedOnce && results.length === 0 && !searching && (
-            <div style={{ fontSize: 13.5, color: '#64748b', padding: '10px 0' }}>
-              No matching cities found for &ldquo;{query}&rdquo;. Try another city name.
+            <div style={{ fontSize: 13.5, color: 'var(--ct-text-muted)', padding: '8px 0' }}>
+              No matching locations found for &ldquo;{query}&rdquo;. Try another city or pick on the map.
             </div>
           )}
 
@@ -159,29 +195,36 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
               {results.map((c) => (
                 <button key={c.id} type="button" className="v-city-item" onClick={() => pickCity(c)}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <MapPin size={16} color="#0284c7" />
+                    <MapPin size={16} color="var(--ct-accent)" />
                     <span>
                       <strong>{c.name}</strong>
                       {c.region ? `, ${c.region}` : ''} {c.country ? `· ${c.country}` : ''}
                     </span>
                   </span>
-                  <span style={{ fontSize: 12.5, color: '#0284c7', fontWeight: 600 }}>Select →</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--ct-accent)', fontWeight: 700 }}>Select →</span>
                 </button>
               ))}
             </div>
           )}
 
           <div style={{ marginTop: 18 }}>
-            <div style={{ fontSize: 12.5, fontWeight: 600, color: '#51697d' }}>Popular Cities</div>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ct-text-muted)' }}>Suggested Locations</div>
             <div className="v-popular-chips">
-              {POPULAR_CITIES.map((c) => (
-                <button key={c.name} type="button" className="v-chip" onClick={() => pickCity(c)}>
+              {QUICK_LOCATIONS.slice(0, 10).map((c) => (
+                <button key={`${c.name}-${c.country}`} type="button" className="v-chip" onClick={() => pickCity(c)}>
                   {c.name}, {c.country}
                 </button>
               ))}
             </div>
           </div>
         </div>
+      )}
+
+      {/* Method 3: Interactive World Map Selector */}
+      {method === 'map' && (
+        <MapLocationPicker
+          onConfirmRegion={(region) => onSelectLocation(region)}
+        />
       )}
     </div>
   );

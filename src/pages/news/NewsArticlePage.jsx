@@ -3,32 +3,35 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Clock, Building2 } from 'lucide-react';
 import NewsLayout from '../../layouts/NewsLayout';
 import DataSourceBadge from '../../components/common/DataSourceBadge';
-import { NEWS_ARTICLES } from '../../data/newsData';
+import { useNewsStore } from '../../hooks/useNewsStore';
 
 export default function NewsArticlePage() {
   const { id } = useParams();
-  const article = NEWS_ARTICLES.find((a) => a.id === id);
+  const { publishedArticles } = useNewsStore();
+  const article = publishedArticles.find((a) => a.id === id);
 
   if (!article) {
     return (
       <NewsLayout>
         <div className="news-article-detail" style={{ textAlign: 'center' }}>
-          <h1>Article Not Found</h1>
-          <p style={{ color: '#57534e' }}>The requested environmental dispatch could not be located.</p>
-          <Link to="/news" style={{ color: '#0f4c81', fontWeight: 700 }}>
-            ← Return to News &amp; Insights Home
+          <h1>Article Not Available</h1>
+          <p style={{ color: 'var(--ct-text-muted)' }}>
+            This article either does not exist or has not yet been approved for public publication.
+          </p>
+          <Link to="/news" style={{ color: 'var(--ct-accent)', fontWeight: 700 }}>
+            ← Return to News Desk
           </Link>
         </div>
       </NewsLayout>
     );
   }
 
-  const related = NEWS_ARTICLES.filter((a) => a.id !== article.id).slice(0, 3);
+  const related = publishedArticles.filter((a) => a.id !== article.id).slice(0, 3);
 
   return (
     <NewsLayout>
       <div style={{ maxWidth: 860, margin: '0 auto 16px' }}>
-        <Link to="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, color: '#0f4c81' }}>
+        <Link to="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, color: 'var(--ct-accent)' }}>
           <ArrowLeft size={16} />
           <span>Back to CLIMATRUST Dispatch</span>
         </Link>
@@ -37,11 +40,11 @@ export default function NewsArticlePage() {
       <article className="news-article-detail">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
           <span className="news-kicker" style={{ marginBottom: 0 }}>{article.category}</span>
-          <DataSourceBadge isLive={false} label="Attributed Editorial Dispatch" />
+          <DataSourceBadge isLive={false} label="Approved & Published" />
         </div>
 
         <h1>{article.title}</h1>
-        <p className="news-summary" style={{ fontSize: 18, color: '#44403c' }}>{article.summary}</p>
+        <p className="news-summary" style={{ fontSize: 18 }}>{article.summary}</p>
 
         <div
           style={{
@@ -50,15 +53,16 @@ export default function NewsArticlePage() {
             gap: 18,
             padding: '14px 0',
             marginBottom: 22,
-            borderTop: '1px solid #e5e0d8',
-            borderBottom: '1px solid #e5e0d8',
+            borderTop: '1px solid var(--ct-border)',
+            borderBottom: '1px solid var(--ct-border)',
             fontSize: 13.5,
-            color: '#57534e',
+            color: 'var(--ct-text-muted)',
           }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <Building2 size={15} />
             <strong>{article.publisher}</strong>
+            {article.authorName ? ` · By ${article.authorName}` : ''}
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <Clock size={15} />
@@ -72,7 +76,7 @@ export default function NewsArticlePage() {
           </span>
         </div>
 
-        <div style={{ borderRadius: 4, overflow: 'hidden', marginBottom: 26 }}>
+        <div style={{ borderRadius: 6, overflow: 'hidden', marginBottom: 26 }}>
           <img src={article.image} alt={article.title} style={{ width: '100%', maxHeight: 410, objectFit: 'cover', display: 'block' }} />
         </div>
 
@@ -86,8 +90,9 @@ export default function NewsArticlePage() {
           style={{
             marginTop: 28,
             padding: 18,
-            background: '#faf9f6',
-            border: '1px solid #e5e0d8',
+            background: 'var(--ct-bg)',
+            border: '1px solid var(--ct-border)',
+            borderRadius: 8,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -96,8 +101,8 @@ export default function NewsArticlePage() {
           }}
         >
           <div>
-            <div style={{ fontSize: 12, textTransform: 'uppercase', color: '#78716c', fontWeight: 700 }}>
-              Referenced Scientific Agency
+            <div style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--ct-text-muted)', fontWeight: 700 }}>
+              Sources &amp; References
             </div>
             <div style={{ fontSize: 15, fontWeight: 600 }}>{article.sourceName}</div>
           </div>
@@ -105,17 +110,7 @@ export default function NewsArticlePage() {
             href={article.sourceUrl}
             target="_blank"
             rel="noreferrer"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '9px 16px',
-              background: '#1c1917',
-              color: '#ffffff',
-              borderRadius: 4,
-              fontSize: 13,
-              fontWeight: 600,
-            }}
+            className="a-btn a-btn--primary"
           >
             <span>Visit Official Source</span>
             <ExternalLink size={14} />
@@ -138,7 +133,7 @@ export default function NewsArticlePage() {
                 <h3 className="news-card-title" style={{ fontSize: 16 }}>
                   <Link to={`/news/article/${rel.id}`}>{rel.title}</Link>
                 </h3>
-                <Link to={`/news/article/${rel.id}`} style={{ fontSize: 12.5, fontWeight: 700, color: '#0f4c81' }}>
+                <Link to={`/news/article/${rel.id}`} style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ct-accent)' }}>
                   Read More →
                 </Link>
               </div>

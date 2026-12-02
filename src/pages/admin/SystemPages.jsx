@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Server, FileText, Settings, Download, CheckCircle2 } from 'lucide-react';
 import AdminLayout from '../../layouts/AdminLayout';
 import DataSourceBadge from '../../components/common/DataSourceBadge';
+import ThemeSelector from '../../components/common/ThemeSelector';
 import { DATA_SOURCES_REGISTRY } from '../../data/hazardsData';
 
 export function DataSourcesPage() {
@@ -133,7 +134,14 @@ export function SettingsPage() {
 
         <div style={{ display: 'grid', gap: 16 }}>
           <div>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: '#9cb2d3' }}>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 8, color: 'var(--ct-text-secondary)' }}>
+              Theme Mode &amp; Local Time Schedule
+            </label>
+            <ThemeSelector />
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--ct-text-secondary)' }}>
               Measurement System
             </label>
             <select className="a-select" value={unit} onChange={(e) => setUnit(e.target.value)}>

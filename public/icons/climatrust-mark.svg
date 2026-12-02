@@ -1,19 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="ct-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="50%" stop-color="#0EA5E9" />
-      <stop offset="100%" stop-color="#10B981" />
-    </linearGradient>
-    <linearGradient id="ct-ring" x1="4" y1="32" x2="60" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.1" />
-      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.2" />
-    </linearGradient>
-  </defs>
-  <circle cx="32" cy="32" r="24" fill="#0B1322" stroke="url(#ct-grad)" stroke-width="2.5" />
-  <ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-24 32 32)" stroke="url(#ct-ring)" stroke-width="2" />
-  <path d="M12 32C17 24 25 20 32 20C39 20 47 24 52 32" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-  <path d="M16 40C21 36 26 34 32 34C38 34 43 36 48 40" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" opacity="0.8" />
-  <circle cx="44" cy="21" r="3" fill="#22D3EE" />
+  <rect width="64" height="64" rx="16" fill="#071512" />
+  <!-- C = Climate / Earth Arc -->
+  <path
+    d="M36 15.5C24.5 14.5 15 22.8 15 34C15 44.5 23.5 52 34 52C41.2 52 47.4 48.1 50.6 42.3"
+    stroke="#43A66C"
+    stroke-width="4.2"
+    stroke-linecap="round"
+  />
+  <!-- Earth meridian & equator lines inside C -->
+  <path d="M16.5 34H37" stroke="#168C91" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+  <path d="M26.5 18C21.5 24 21.5 44 26.5 50" stroke="#83A98B" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+  <!-- T = Trust Satellite (solar panel wings + vertical bus + antenna) -->
+  <g transform="translate(34, 14)">
+    <!-- Solar panels (horizontal crossbar of T) -->
+    <rect x="-2" y="4" width="9" height="4.5" rx="1" fill="#DCEFE3" stroke="#43A66C" stroke-width="1" />
+    <rect x="17" y="4" width="9" height="4.5" rx="1" fill="#DCEFE3" stroke="#43A66C" stroke-width="1" />
+    <line x1="7" y1="6.25" x2="17" y2="6.25" stroke="#F5F8F5" stroke-width="2" />
+    <!-- Satellite bus (stem of T) -->
+    <rect x="9.5" y="3" width="5" height="12" rx="1.4" fill="#168C91" stroke="#F5F8F5" stroke-width="1.1" />
+    <!-- Dish & Communication Signals -->
+    <circle cx="12" cy="17.5" r="1.6" fill="#E5A63B" />
+    <path d="M7.5 21.5C10 23.5 14 23.5 16.5 21.5" stroke="#43A66C" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M5 25C9.2 28.2 14.8 28.2 19 25" stroke="#83A98B" stroke-width="1.4" stroke-linecap="round" opacity="0.85" />
+  </g>
 </svg>

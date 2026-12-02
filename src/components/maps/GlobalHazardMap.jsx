@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Popup, Polyline, useMap } from 'react-leaflet';
+import { useTheme } from '../../hooks/useTheme';
 
 const TILE_LAYERS = {
   dark: {
@@ -23,13 +24,13 @@ const TILE_LAYERS = {
 };
 
 export const HAZARD_COLORS = {
-  flood: '#38bdf8',
-  wildfire: '#f97316',
-  earthquake: '#ef4444',
-  weather: '#a855f7',
-  heatwave: '#f59e0b',
-  storm: '#06b6d4',
-  volcano: '#fb7185',
+  flood: '#168C91',
+  wildfire: '#E5A63B',
+  earthquake: '#dc2626',
+  weather: '#43A66C',
+  heatwave: '#E5A63B',
+  storm: '#168C91',
+  volcano: '#dc2626',
 };
 
 function MapFocusUpdater({ focusCenter, focusZoom }) {
@@ -52,7 +53,16 @@ export default function GlobalHazardMap({
   focusZoom = 5,
   onSelectEvent,
 }) {
-  const [baseLayer, setBaseLayer] = useState('dark');
+  const { resolvedTheme } = useTheme();
+  const [baseLayer, setBaseLayer] = useState(resolvedTheme === 'dark' ? 'dark' : 'terrain');
+
+  useEffect(() => {
+    setBaseLayer((prev) => {
+      if (prev === 'satellite') return prev;
+      return resolvedTheme === 'dark' ? 'dark' : 'terrain';
+    });
+  }, [resolvedTheme]);
+
   const activeTile = TILE_LAYERS[baseLayer];
 
   return (
@@ -65,10 +75,11 @@ export default function GlobalHazardMap({
           zIndex: 400,
           display: 'flex',
           gap: 6,
-          background: 'rgba(11, 19, 34, 0.88)',
+          background: 'var(--ct-topbar-bg)',
           padding: 5,
           borderRadius: 10,
-          border: '1px solid #263653',
+          border: '1px solid var(--ct-border)',
+          backdropFilter: 'blur(8px)',
         }}
       >
         {Object.entries(TILE_LAYERS).map(([key, cfg]) => (
@@ -84,7 +95,7 @@ export default function GlobalHazardMap({
         ))}
       </div>
 
-      <div style={{ height, width: '100%', borderRadius: 12, overflow: 'hidden', border: '1px solid #1e2d4a' }}>
+      <div style={{ height, width: '100%', borderRadius: 12, overflow: 'hidden', border: '1px solid var(--ct-border)' }}>
         <MapContainer center={center} zoom={zoom} minZoom={2} style={{ height: '100%', width: '100%' }}>
           <MapFocusUpdater focusCenter={focusCenter} focusZoom={focusZoom} />
           <TileLayer
@@ -99,7 +110,7 @@ export default function GlobalHazardMap({
               key={tr.id}
               positions={tr.positions}
               pathOptions={{
-                color: tr.color || '#06b6d4',
+                color: tr.color || '#168C91',
                 weight: 3,
                 dashArray: '6 5',
               }}
@@ -109,10 +120,10 @@ export default function GlobalHazardMap({
           {markers.map((m) => {
             const color =
               m.severity === 'critical'
-                ? '#ef4444'
+                ? '#dc2626'
                 : m.severity === 'warning'
-                ? '#f59e0b'
-                : HAZARD_COLORS[m.category] || '#10b981';
+                ? '#E5A63B'
+                : HAZARD_COLORS[m.category] || '#43A66C';
 
             return (
               <CircleMarker
@@ -133,12 +144,12 @@ export default function GlobalHazardMap({
               >
                 <Popup>
                   <div style={{ minWidth: 200 }}>
-                    <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#38bdf8', fontWeight: 700 }}>
+                    <div style={{ fontSize: 11, textTransform: 'uppercase', color: '#43A66C', fontWeight: 700 }}>
                       {m.categoryLabel || m.category}
                     </div>
                     <strong style={{ fontSize: 13.5, display: 'block', margin: '3px 0 6px' }}>{m.title}</strong>
-                    {m.subtitle && <div style={{ fontSize: 12, color: '#cbd5e1', marginBottom: 4 }}>{m.subtitle}</div>}
-                    <div style={{ fontSize: 11, color: '#94a3b8' }}>
+                    {m.subtitle && <div style={{ fontSize: 12, opacity: 0.88, marginBottom: 4 }}>{m.subtitle}</div>}
+                    <div style={{ fontSize: 11, opacity: 0.72 }}>
                       {m.lat.toFixed(2)}°, {m.lng.toFixed(2)}° · {m.sourceLabel || 'CLIMATRUST'}
                     </div>
                   </div>

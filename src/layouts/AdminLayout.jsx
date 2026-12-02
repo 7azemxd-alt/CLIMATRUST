@@ -20,13 +20,16 @@ import {
   Server,
   FileText,
   Settings,
+  Users,
+  Newspaper,
+  LineChart,
   LogOut,
   Menu,
   X,
-  Newspaper,
   CloudSun,
 } from 'lucide-react';
 import BrandMark from '../components/common/BrandMark';
+import ThemeSelector from '../components/common/ThemeSelector';
 import { useAuth } from '../hooks/useAuth';
 
 const SIDEBAR_GROUPS = [
@@ -61,6 +64,14 @@ const SIDEBAR_GROUPS = [
     ],
   },
   {
+    label: 'Governance & Platform',
+    items: [
+      { to: '/admin/users', label: 'User Management', icon: Users },
+      { to: '/admin/news-oversight', label: 'News Oversight', icon: Newspaper },
+      { to: '/admin/visitor-analytics', label: 'Visitor Analytics', icon: LineChart },
+    ],
+  },
+  {
     label: 'Data & Operations',
     items: [
       { to: '/admin/datasets', label: 'Datasets & Metadata', icon: Database },
@@ -86,7 +97,7 @@ export default function AdminLayout({ children }) {
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-header">
           <Link to="/" className="admin-logo">
-            <BrandMark size={30} />
+            <BrandMark size={32} />
             <div>
               <div className="admin-logo-text">CLIMATRUST</div>
               <div className="admin-logo-sub">Admin Portal</div>
@@ -129,8 +140,10 @@ export default function AdminLayout({ children }) {
         </nav>
 
         <div className="admin-sidebar-footer">
-          <div style={{ color: '#e2e8f0', fontWeight: 600 }}>{adminUser?.name}</div>
-          <div style={{ color: '#64748b', fontSize: 11 }}>{adminUser?.role}</div>
+          <div style={{ fontWeight: 700 }}>{adminUser?.name}</div>
+          <div style={{ color: 'var(--ct-text-muted)', fontSize: 11 }}>
+            {adminUser?.institutionName || 'Institutional Administrator'}
+          </div>
           <button type="button" onClick={handleLogout} className="a-btn a-btn--danger" style={{ justifyContent: 'center', marginTop: 4 }}>
             <LogOut size={14} />
             <span>Sign Out (Demo)</span>
@@ -154,11 +167,12 @@ export default function AdminLayout({ children }) {
               <span>Telemetry Active</span>
             </span>
             <span className="data-badge data-badge--demo">
-              Demo Auth Session
+              Institutional Admin (Demo)
             </span>
           </div>
 
           <div className="admin-topbar-right">
+            <ThemeSelector compact />
             <Link to="/visitor" className="a-btn">
               <CloudSun size={14} />
               <span>Visitor Mode</span>

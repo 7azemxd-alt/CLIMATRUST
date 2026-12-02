@@ -127,8 +127,8 @@ export default function VisitorHomePage() {
             {getGreeting()}, welcome to {location.name}
           </h1>
           <div className="v-welcome-meta">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, color: '#0c4a6e' }}>
-              <MapPin size={16} color="#0284c7" />
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, color: 'var(--ct-accent)' }}>
+              <MapPin size={16} color="var(--ct-accent)" />
               {location.name}
               {location.country ? `, ${location.country}` : ''}
             </span>
@@ -154,8 +154,8 @@ export default function VisitorHomePage() {
 
       {loading && !weather && (
         <div className="v-card" style={{ textAlign: 'center', padding: 48 }}>
-          <RefreshCw size={28} className="spin" color="#0284c7" />
-          <p style={{ marginTop: 12, color: '#51697d' }}>Loading local weather and air quality for {location.name}...</p>
+          <RefreshCw size={28} className="spin" color="var(--ct-accent)" />
+          <p style={{ marginTop: 12, color: 'var(--ct-text-muted)' }}>Loading local weather and air quality for {location.name}...</p>
         </div>
       )}
 
@@ -207,7 +207,7 @@ export default function VisitorHomePage() {
             <div className="v-summary-card">
               <div>
                 <h2>
-                  <Sparkles size={19} color="#0284c7" />
+                  <Sparkles size={19} color="var(--ct-accent)" />
                   <span>Today&apos;s Environmental Summary</span>
                 </h2>
                 <p className="v-summary-text" style={{ marginTop: 12 }}>
@@ -217,14 +217,14 @@ export default function VisitorHomePage() {
 
               <div className="v-advice-list">
                 <div className="v-advice-item">
-                  <Sun size={16} color="#f59e0b" />
+                  <Sun size={16} color="#E5A63B" />
                   <span>
                     UV Index is <strong>{weather.current.uvIndex}</strong>{' '}
                     {weather.current.uvIndex >= 6 ? '— sun protection recommended midday.' : '— low to moderate sun exposure.'}
                   </span>
                 </div>
                 <div className="v-advice-item">
-                  <CheckCircle2 size={16} color="#0d9488" />
+                  <CheckCircle2 size={16} color="var(--ct-accent)" />
                   <span>Approximate region view active — exact GPS coordinates are kept private.</span>
                 </div>
               </div>
@@ -321,7 +321,7 @@ export default function VisitorHomePage() {
                 <span>Local Regional Map — {location.name}</span>
               </h2>
               <VisitorLocalMap location={location} weather={weather} unit={unit} />
-              <div style={{ marginTop: 10, fontSize: 12.5, color: '#51697d' }}>
+              <div style={{ marginTop: 10, fontSize: 12.5, color: 'var(--ct-text-muted)' }}>
                 Showing an approximate regional radius around {location.name}. Zoom or click markers for local conditions.
               </div>
             </div>
@@ -340,9 +340,9 @@ export default function VisitorHomePage() {
                   >
                     <h4 style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                       {al.level === 'normal' ? (
-                        <CheckCircle2 size={16} color="#0d9488" />
+                        <CheckCircle2 size={16} color="var(--ct-accent)" />
                       ) : (
-                        <AlertTriangle size={16} color={al.level === 'warning' ? '#d97706' : '#0284c7'} />
+                        <AlertTriangle size={16} color={al.level === 'warning' ? '#E5A63B' : '#168C91'} />
                       )}
                       <span>{al.title}</span>
                     </h4>
@@ -366,13 +366,13 @@ export default function VisitorHomePage() {
                   : d.date;
                 return (
                   <div key={d.date} className="v-forecast-day">
-                    <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0c4a6e' }}>{dayLabel}</div>
-                    <WeatherGlyph icon={decoded.icon} size={28} color="#0284c7" />
-                    <div style={{ fontSize: 12, color: '#51697d' }}>{decoded.label}</div>
+                    <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ct-text)' }}>{dayLabel}</div>
+                    <WeatherGlyph icon={decoded.icon} size={28} color="var(--ct-accent)" />
+                    <div style={{ fontSize: 12, color: 'var(--ct-text-muted)' }}>{decoded.label}</div>
                     <div style={{ fontWeight: 700, fontSize: 14 }}>
-                      {fmtTemp(d.maxC)} <span style={{ color: '#64748b', fontWeight: 500 }}>/ {fmtTemp(d.minC)}</span>
+                      {fmtTemp(d.maxC)} <span style={{ color: 'var(--ct-text-muted)', fontWeight: 500 }}>/ {fmtTemp(d.minC)}</span>
                     </div>
-                    <div style={{ fontSize: 11.5, color: '#0284c7' }}>Rain {d.rainProb}%</div>
+                    <div style={{ fontSize: 11.5, color: 'var(--ct-teal)' }}>Rain {d.rainProb}%</div>
                   </div>
                 );
               })}

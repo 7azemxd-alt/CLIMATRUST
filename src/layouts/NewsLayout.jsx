@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate, useSearchParams } from 'react-router-dom';
-import { Search, CloudSun, ShieldAlert, Home } from 'lucide-react';
+import { Search, CloudSun, ShieldAlert, Home, Feather } from 'lucide-react';
 import BrandMark from '../components/common/BrandMark';
+import ThemeSelector from '../components/common/ThemeSelector';
+import { useAuth } from '../hooks/useAuth';
 
 const NAV_ITEMS = [
   { to: '/news', label: 'Home', end: true },
@@ -17,6 +19,7 @@ export default function NewsLayout({ children }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') || '');
+  const { isAuthenticated, role } = useAuth();
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -35,18 +38,28 @@ export default function NewsLayout({ children }) {
               month: 'long',
               day: 'numeric',
             })}{' '}
-            · International Environmental Edition
+            · CLIMATRUST Environmental News Desk
           </span>
-          <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
             <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               <Home size={13} /> Platform Entry
             </Link>
             <Link to="/visitor" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <CloudSun size={13} /> Local Weather
+              <CloudSun size={13} /> Visitor Weather
             </Link>
-            <Link to="/admin/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <ShieldAlert size={13} /> Admin Portal
-            </Link>
+            {isAuthenticated && role === 'publisher' ? (
+              <Link to="/publisher" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Feather size={13} /> Publisher Studio
+              </Link>
+            ) : isAuthenticated && role === 'admin' ? (
+              <Link to="/admin" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <ShieldAlert size={13} /> Admin Portal
+              </Link>
+            ) : (
+              <Link to="/admin/login" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <ShieldAlert size={13} /> Portal Sign In
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -57,13 +70,16 @@ export default function NewsLayout({ children }) {
             <BrandMark size={40} />
             <div>
               <h1 className="news-brand-title">CLIMATRUST Dispatch</h1>
-              <div className="news-brand-sub">Global Climate, Weather &amp; Earth Science Reporting</div>
+              <div className="news-brand-sub">Verified Environmental &amp; Multi-Hazard Journalism</div>
             </div>
           </Link>
 
-          <span className="data-badge data-badge--info">
-            Public Access · Editorial &amp; Live Science Briefings
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <ThemeSelector compact />
+            <span className="data-badge data-badge--info">
+              Approved &amp; Published Stories Only
+            </span>
+          </div>
         </div>
       </header>
 
@@ -96,8 +112,8 @@ export default function NewsLayout({ children }) {
               style={{
                 padding: '7px 11px',
                 borderRadius: 6,
-                border: '1px solid #1c1917',
-                background: '#1c1917',
+                border: '1px solid var(--ct-accent)',
+                background: 'var(--ct-accent)',
                 color: '#fff',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -119,10 +135,10 @@ export default function NewsLayout({ children }) {
       <footer className="news-footer">
         <div className="news-footer-inner">
           <div>
-            <strong>CLIMATRUST News &amp; Insights</strong> — Independent public environmental reporting &amp; hazard briefings.
+            <strong>CLIMATRUST News Desk</strong> — Independent public environmental reporting &amp; hazard briefings.
           </div>
           <div>
-            Note: Editorial articles represent demonstration reporting attributed to public earth-science agencies; live earthquake/event bulletins pull directly from USGS &amp; NASA EONET when online.
+            Displaying approved &amp; published editorial stories alongside live USGS &amp; NASA EONET observations when online.
           </div>
         </div>
       </footer>

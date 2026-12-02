@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { MapContainer, TileLayer, Circle, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
+import { useTheme } from '../../hooks/useTheme';
 
 function RecenterMap({ center }) {
   const map = useMap();
@@ -22,13 +23,13 @@ function createPinIcon(color) {
 }
 
 export default function VisitorLocalMap({ location, weather, unit }) {
+  const { resolvedTheme } = useTheme();
   const lat = location.approxLat ?? location.lat;
   const lng = location.approxLng ?? location.lng;
   const center = [lat, lng];
 
   const formatTemp = (c) => (unit === 'F' ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c}°C`);
 
-  // Offset environmental reference stations slightly around the region (never exposing exact user position)
   const nearbyMarkers = [
     {
       id: 'station-center',
@@ -36,7 +37,7 @@ export default function VisitorLocalMap({ location, weather, unit }) {
       detail: `${weather.current.condition} · ${formatTemp(weather.current.temperatureC)}`,
       lat,
       lng,
-      color: '#0284c7',
+      color: '#075747',
     },
     {
       id: 'station-air',
@@ -44,7 +45,7 @@ export default function VisitorLocalMap({ location, weather, unit }) {
       detail: weather.current.usAqi != null ? `US AQI: ${weather.current.usAqi}` : 'Air quality sensor active',
       lat: lat + 0.06,
       lng: lng + 0.08,
-      color: '#0d9488',
+      color: '#168C91',
     },
     {
       id: 'station-alert',
@@ -52,24 +53,25 @@ export default function VisitorLocalMap({ location, weather, unit }) {
       detail: weather.alerts?.[0]?.description || 'Conditions monitored normally.',
       lat: lat - 0.05,
       lng: lng - 0.07,
-      color: weather.alerts?.[0]?.level === 'warning' ? '#f59e0b' : '#10b981',
+      color: weather.alerts?.[0]?.level === 'warning' ? '#E5A63B' : '#43A66C',
     },
   ];
 
   return (
-    <div style={{ height: 340, width: '100%', borderRadius: 16, overflow: 'hidden', border: '1px solid #dce8f2' }}>
+    <div style={{ height: 340, width: '100%', borderRadius: 16, overflow: 'hidden', border: '1px solid var(--ct-border)' }}>
       <MapContainer center={center} zoom={10} style={{ height: '100%', width: '100%' }} scrollWheelZoom={true}>
         <RecenterMap center={center} />
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          className={resolvedTheme === 'dark' ? 'ct-dark-osm-tiles' : ''}
         />
         <Circle
           center={center}
           radius={14000}
           pathOptions={{
-            color: '#0284c7',
-            fillColor: '#38bdf8',
+            color: '#43A66C',
+            fillColor: '#43A66C',
             fillOpacity: 0.14,
             weight: 1.5,
           }}
