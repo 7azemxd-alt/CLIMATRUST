@@ -4,11 +4,7 @@ import { POPULAR_CITIES } from '../../data/hazardsData';
 import { resolveApproximateRegion, searchCities } from '../../services/weatherService';
 import MapLocationPicker from '../maps/MapLocationPicker';
 
-const QUICK_LOCATIONS = [
-  ...POPULAR_CITIES,
-  { name: 'Alexandria', country: 'Egypt', region: 'Alexandria Governorate', lat: 31.2, lng: 29.92 },
-  { name: 'California (Los Angeles)', country: 'United States', region: 'California', lat: 34.05, lng: -118.24 },
-];
+const QUICK_LOCATIONS = POPULAR_CITIES;
 
 export default function LocationPicker({ onSelectLocation, onCancel, isModal = false }) {
   const [method, setMethod] = useState('search'); // 'geo' | 'search' | 'map'
@@ -151,7 +147,7 @@ export default function LocationPicker({ onSelectLocation, onCancel, isModal = f
             <Search size={19} />
             <h3>2. Search for a Location</h3>
           </div>
-          <span>Autocomplete global city &amp; region search (e.g., Cairo, Alexandria, Tokyo, California).</span>
+          <span>Autocomplete city &amp; governorate search (e.g., Cairo, Riyadh, Rabat, Muscat, Amman).</span>
         </button>
 
         <button

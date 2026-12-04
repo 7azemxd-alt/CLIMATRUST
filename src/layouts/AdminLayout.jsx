@@ -10,7 +10,6 @@ import {
   CloudLightning,
   ThermometerSun,
   Wind,
-  Mountain,
   BrainCircuit,
   Gauge,
   Siren,
@@ -37,12 +36,12 @@ const SIDEBAR_GROUPS = [
     label: 'Command Center',
     items: [
       { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
-      { to: '/admin/map', label: 'Global Intelligence Map', icon: Globe },
+      { to: '/admin/map', label: 'Regional Intelligence Map', icon: Globe },
       { to: '/admin/hazards', label: 'Hazard Monitoring', icon: ShieldAlert },
     ],
   },
   {
-    label: 'Hazard Domains',
+    label: 'Hazard Domains (Arab Region)',
     items: [
       { to: '/admin/floods', label: 'Flood Monitoring', icon: Waves },
       { to: '/admin/wildfires', label: 'Wildfire Monitoring', icon: Flame },
@@ -50,7 +49,6 @@ const SIDEBAR_GROUPS = [
       { to: '/admin/extreme-weather', label: 'Extreme Weather', icon: CloudLightning },
       { to: '/admin/heatwaves', label: 'Heatwaves', icon: ThermometerSun },
       { to: '/admin/storms', label: 'Storms & Cyclones', icon: Wind },
-      { to: '/admin/volcanoes', label: 'Volcanic Activity', icon: Mountain },
     ],
   },
   {

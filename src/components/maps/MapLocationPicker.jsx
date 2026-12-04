@@ -54,7 +54,7 @@ export default function MapLocationPicker({ onConfirmRegion }) {
       </div>
 
       <div style={{ height: 340, width: '100%', borderRadius: 14, overflow: 'hidden', border: '1px solid var(--ct-border)' }}>
-        <MapContainer center={markerPos} zoom={3} minZoom={2} style={{ height: '100%', width: '100%' }}>
+        <MapContainer center={markerPos} zoom={4} minZoom={3} maxBounds={[[-16, -22], [41, 64]]} style={{ height: '100%', width: '100%' }}>
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution="&copy; OpenStreetMap contributors"

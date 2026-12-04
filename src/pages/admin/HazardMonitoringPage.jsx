@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Waves, Flame, Activity, CloudLightning, ThermometerSun, Wind, Mountain, ArrowRight } from 'lucide-react';
+import { Waves, Flame, Activity, CloudLightning, ThermometerSun, Wind, ArrowRight } from 'lucide-react';
 import AdminLayout from '../../layouts/AdminLayout';
+import HazardExplorer from '../../components/common/HazardExplorer';
 import DataSourceBadge from '../../components/common/DataSourceBadge';
 import {
   DEMO_FLOOD_EVENTS,
@@ -9,7 +10,6 @@ import {
   DEMO_EXTREME_WEATHER,
   DEMO_HEATWAVES,
   DEMO_STORMS,
-  DEMO_VOLCANOES,
 } from '../../data/hazardsData';
 
 const MODULES = [
@@ -17,77 +17,86 @@ const MODULES = [
     to: '/admin/floods',
     title: 'Flood Monitoring',
     icon: Waves,
-    color: '#38bdf8',
+    color: '#168C91',
     count: DEMO_FLOOD_EVENTS.length,
     isLive: false,
-    summary: 'River levels, 24h basin rainfall totals, flood extent (km²), and historical comparisons.',
+    summary: 'Nile, Shabelle, and coastal wadi river levels, 24h rainfall totals, and flood extent.',
   },
   {
     to: '/admin/wildfires',
     title: 'Wildfire Monitoring',
     icon: Flame,
-    color: '#f97316',
+    color: '#E5A63B',
     count: DEMO_WILDFIRE_HOTSPOTS.length,
     isLive: true,
-    summary: 'Live NASA EONET wildfire tracks paired with NASA FIRMS thermal hotspot placeholder.',
+    summary: 'Maghreb & Levant active fire tracking via NASA EONET + NASA FIRMS placeholder.',
   },
   {
     to: '/admin/earthquakes',
     title: 'Earthquake Monitoring',
     icon: Activity,
-    color: '#ef4444',
-    count: 'Live Feed',
+    color: '#dc2626',
+    count: 'Live Regional Feed',
     isLive: true,
-    summary: 'Real-time USGS GeoJSON epicenters, magnitudes, depths, and tsunami alerts.',
+    summary: 'USGS seismic events filtered to Atlas, Red Sea Rift, Dead Sea, and Zagros zones.',
   },
   {
     to: '/admin/extreme-weather',
     title: 'Extreme Weather',
     icon: CloudLightning,
-    color: '#a855f7',
+    color: '#43A66C',
     count: DEMO_EXTREME_WEATHER.length,
     isLive: false,
-    summary: 'Temperature anomalies, severe convective winds, and atmospheric river corridors.',
+    summary: 'Shamal & Khamsin dust corridors, convective squalls, and wind anomalies.',
   },
   {
     to: '/admin/heatwaves',
     title: 'Heatwaves',
     icon: ThermometerSun,
-    color: '#f59e0b',
+    color: '#E5A63B',
     count: DEMO_HEATWAVES.length,
     isLive: false,
-    summary: 'Peak surface temperatures, heatwave durations, and 1991–2020 baseline comparisons.',
+    summary: 'Surface thermal maxima across Gulf & Nile basins vs. 1991–2020 baselines.',
   },
   {
     to: '/admin/storms',
-    title: 'Storms & Cyclones',
+    title: 'Storms',
     icon: Wind,
-    color: '#06b6d4',
+    color: '#168C91',
     count: DEMO_STORMS.length,
     isLive: false,
-    summary: 'Storm track vectors, central barometric pressure, wind speed, and official outlooks.',
-  },
-  {
-    to: '/admin/volcanoes',
-    title: 'Volcanic Activity',
-    icon: Mountain,
-    color: '#fb7185',
-    count: DEMO_VOLCANOES.length,
-    isLive: false,
-    summary: 'Global volcano locations, aviation alert levels, and eruption activity logs.',
+    summary: 'Arabian Sea tropical tracks affecting Oman/Yemen and Levantine winter lows.',
   },
 ];
 
 export default function HazardMonitoringPage() {
+  const [activeHazardId, setActiveHazardId] = useState('floods');
+
   return (
     <AdminLayout>
       <div className="admin-page-head">
         <div>
-          <h1 className="admin-page-title">Multi-Hazard Monitoring Hub</h1>
+          <h1 className="admin-page-title">Arab World 6-Hazard Monitoring Hub</h1>
           <p className="admin-page-sub">
-            Select a dedicated hazard monitoring domain to inspect maps, telemetry tables, filters, and trend charts.
+            Select any of the six active regional hazard categories to preview live photography, data sources, and open its operational console.
           </p>
         </div>
+      </div>
+
+      <div style={{ marginBottom: 22 }}>
+        <HazardExplorer
+          activeHazardId={activeHazardId}
+          onSelectHazard={(h) => setActiveHazardId(h.id)}
+          showAdminLinks
+          hazardCounts={{
+            flood: DEMO_FLOOD_EVENTS.length,
+            wildfire: DEMO_WILDFIRE_HOTSPOTS.length,
+            earthquake: 'USGS Regional',
+            weather: DEMO_EXTREME_WEATHER.length,
+            heatwave: DEMO_HEATWAVES.length,
+            storm: DEMO_STORMS.length,
+          }}
+        />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
@@ -102,7 +111,7 @@ export default function HazardMonitoringPage() {
                       width: 42,
                       height: 42,
                       borderRadius: 10,
-                      background: 'rgba(255,255,255,0.05)',
+                      background: 'var(--ct-surface-soft)',
                       display: 'grid',
                       placeItems: 'center',
                       color: m.color,
@@ -113,11 +122,11 @@ export default function HazardMonitoringPage() {
                   <DataSourceBadge isLive={m.isLive} label={m.isLive ? 'Live API + Demo' : 'Demonstration Data'} />
                 </div>
                 <h2 style={{ fontSize: 18, margin: '0 0 6px' }}>{m.title}</h2>
-                <p style={{ fontSize: 13.5, color: '#9cb2d3', margin: 0, lineHeight: 1.55 }}>{m.summary}</p>
+                <p style={{ fontSize: 13.5, color: 'var(--ct-text-muted)', margin: 0, lineHeight: 1.55 }}>{m.summary}</p>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid #1e2d4a' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5, color: '#cbd5e1' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid var(--ct-border)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5 }}>
                   Tracked: <strong>{m.count}</strong>
                 </span>
                 <Link to={m.to} className="a-btn a-btn--cyan">

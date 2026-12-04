@@ -33,7 +33,7 @@ export default function NewsOversightPage() {
   const badgeCls = (s) => {
     if (s === 'Published' || s === 'Approved') return 'sev-normal';
     if (s === 'Rejected') return 'sev-critical';
-    if (s === 'Under Review') return 'sev-info';
+    if (s === 'Scheduled' || s === 'Archived') return 'sev-info';
     return 'sev-warning';
   };
 
@@ -105,9 +105,9 @@ export default function NewsOversightPage() {
                   </td>
                   <td>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                      {art.status !== 'Under Review' && art.status !== 'Published' && (
-                        <button type="button" className="a-btn" style={{ padding: '4px 8px', fontSize: 11.5 }} onClick={() => handleModerate(art, 'Under Review')}>
-                          Review
+                      {art.status !== 'Approved' && art.status !== 'Published' && (
+                        <button type="button" className="a-btn" style={{ padding: '4px 8px', fontSize: 11.5 }} onClick={() => handleModerate(art, 'Approved')}>
+                          Approve
                         </button>
                       )}
                       {art.status !== 'Published' && (

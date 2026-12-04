@@ -98,9 +98,30 @@ export function AuthProvider({ children }) {
   };
 
   const updateUserAccount = (userId, patch) => {
+    // Prevent non-admin session escalation of role/status from self-profile edits
     const nextUsers = institutionalUsers.map((u) => (u.id === userId ? { ...u, ...patch } : u));
     setInstitutionalUsers(nextUsers);
     saveInstitutionalUsers(nextUsers);
+    if (user && user.id === userId) {
+      const updatedSession = {
+        ...user,
+        name: patch.fullName ?? user.name,
+        department: patch.department ?? user.department,
+        country: patch.country ?? user.country,
+        website: patch.website ?? user.website,
+        avatar: patch.avatar ?? user.avatar,
+      };
+      setUser(updatedSession);
+      try {
+        if (localStorage.getItem('climatrust_demo_session_v2')) {
+          localStorage.setItem('climatrust_demo_session_v2', JSON.stringify(updatedSession));
+        } else if (sessionStorage.getItem('climatrust_demo_session_v2')) {
+          sessionStorage.setItem('climatrust_demo_session_v2', JSON.stringify(updatedSession));
+        }
+      } catch {
+        // ignore
+      }
+    }
   };
 
   return (

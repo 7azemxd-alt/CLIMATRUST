@@ -31,17 +31,24 @@ export default function LandingPage() {
 
         <nav className="landing-nav" aria-label="Primary entry navigation">
           <ThemeSelector onDarkSurface />
+          <Link to="/map" className="landing-nav-link">
+            <Globe2 size={15} />
+            <span>Live Map</span>
+          </Link>
+          <Link to="/hazards" className="landing-nav-link">
+            <Compass size={15} />
+            <span>Hazards</span>
+          </Link>
+          <Link to="/insights" className="landing-nav-link">
+            <CloudSun size={15} />
+            <span>Regional Insights</span>
+          </Link>
           <Link to="/news" className="landing-nav-link">
             <Newspaper size={15} />
-            <span>News Desk</span>
+            <span>News</span>
           </Link>
-          <Link to="/visitor" className="landing-nav-link">
-            <CloudSun size={15} />
-            <span>Visitor Mode</span>
-          </Link>
-          <Link to="/apply" className="landing-nav-link">
-            <UserPlus size={15} />
-            <span>Request Access</span>
+          <Link to="/about" className="landing-nav-link">
+            <span>About</span>
           </Link>
           <Link to="/admin/login" className="landing-nav-link">
             <ShieldAlert size={15} />
@@ -53,16 +60,16 @@ export default function LandingPage() {
       <main className="landing-main">
         <div className="landing-eyebrow">
           <Globe2 size={14} />
-          <span>Global AI-Powered Earth Intelligence &amp; Multi-Hazard Early Warning</span>
+          <span>Arab League Earth Intelligence · 22 Monitored Countries</span>
         </div>
 
         <h1 className="landing-title">CLIMATRUST</h1>
         <p className="landing-tagline">
-          &ldquo;Monitor. Predict. Protect.&rdquo; — Understand Our Planet, Predict the Risks, Protect Our Future.
+          &ldquo;Understanding Our Environment. Protecting Our Region.&rdquo;
         </p>
         <p className="landing-description">
-          A unified role-based Earth intelligence platform connecting public environmental awareness, verified
-          environmental journalism, and institutional multi-hazard monitoring.
+          An AI-powered Earth intelligence and 6-hazard early warning platform dedicated exclusively to the Arab world—from
+          Morocco and Mauritania to Oman and Qatar.
         </p>
 
         {/* Three Platform Roles */}
@@ -114,7 +121,7 @@ export default function LandingPage() {
               </div>
             </div>
             <div style={{ display: 'grid', gap: 8 }}>
-              <Link to="/admin/login" className="portal-cta portal-cta--teal">
+              <Link to="/admin/login?role=publisher" className="portal-cta portal-cta--teal">
                 <span>Publisher Sign In</span>
                 <ArrowRight size={16} />
               </Link>
@@ -138,7 +145,7 @@ export default function LandingPage() {
                   Restricted command center for verified agencies, disaster authorities, and research institutions.
                 </p>
                 <ul className="portal-features">
-                  <li><CheckCircle2 size={15} color="#E5A63B" /><span>7 hazard consoles, AI center &amp; datasets</span></li>
+                  <li><CheckCircle2 size={15} color="#E5A63B" /><span>6 hazard consoles, AI center &amp; datasets</span></li>
                   <li><CheckCircle2 size={15} color="#E5A63B" /><span>User approval &amp; news moderation oversight</span></li>
                   <li><CheckCircle2 size={15} color="#E5A63B" /><span>Aggregated visitor &amp; regional analytics</span></li>
                 </ul>
@@ -191,11 +198,11 @@ export default function LandingPage() {
         <div className="landing-telemetry">
           <span>
             <Radio size={14} color="#43A66C" />
-            Live Feeds: Open-Meteo · USGS Earthquakes · NASA EONET
+            Regional Feeds: Open-Meteo · USGS Arab Region · NASA EONET · Natural Earth
           </span>
-          <span>Auto / Light / Dark Theme · Frontend Architecture Ready for Node.js Backend</span>
+          <span>6 Active Hazards · 22 Arab Countries · Light &amp; Dark Modes</span>
         </div>
-        <div>© {new Date().getFullYear()} CLIMATRUST · Monitor. Predict. Protect.</div>
+        <div>© {new Date().getFullYear()} CLIMATRUST — Understanding Our Environment. Protecting Our Region.</div>
       </footer>
     </div>
   );

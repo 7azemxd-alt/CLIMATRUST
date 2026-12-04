@@ -4,11 +4,11 @@
 
 .visitor-shell {
   min-height: 100vh;
-  background: var(--ct-bg);
+  background: transparent;
   color: var(--ct-text);
   display: flex;
   flex-direction: column;
-  transition: background-color 0.25s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .visitor-header {
@@ -424,6 +424,7 @@
 
 .v-cond-card {
   background: var(--ct-surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--ct-border);
   border-radius: 18px;
   padding: 20px;
@@ -474,6 +475,7 @@
 
 .v-card {
   background: var(--ct-surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--ct-border);
   border-radius: 20px;
   padding: 22px;

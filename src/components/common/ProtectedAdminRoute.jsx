@@ -22,7 +22,7 @@ export default function ProtectedAdminRoute({ children, allowedRoles = ['admin']
             Institutional Administrators have full command access; News Publishers have news-specific privileges only.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <Link to={role === 'publisher' ? '/publisher' : '/'} className="a-btn a-btn--primary">
+            <Link to={role === 'publisher' ? '/publisher/news-desk' : '/'} className="a-btn a-btn--primary">
               <ArrowLeft size={15} />
               <span>Return to My Dashboard</span>
             </Link>

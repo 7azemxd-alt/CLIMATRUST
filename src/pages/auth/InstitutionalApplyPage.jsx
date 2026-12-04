@@ -48,6 +48,7 @@ export default function InstitutionalApplyPage() {
     fullName: '',
     email: '',
     password: '',
+    confirmPassword: '',
     institutionName: '',
     institutionType: INSTITUTION_TYPES[0],
     website: '',
@@ -66,6 +67,10 @@ export default function InstitutionalApplyPage() {
     setError('');
     if (!form.fullName.trim() || !form.email.trim() || form.password.length < 6 || !form.institutionName.trim() || !form.reason.trim()) {
       setError('Please complete all required fields (password minimum 6 characters).');
+      return;
+    }
+    if (form.password !== form.confirmPassword) {
+      setError('Password and Confirm Password do not match.');
       return;
     }
     const created = submitApplication(form);
@@ -216,6 +221,25 @@ export default function InstitutionalApplyPage() {
               </button>
             </div>
 
+            {form.requestedRole === 'publisher' && (
+              <div
+                style={{
+                  padding: '11px 14px',
+                  borderRadius: 10,
+                  background: 'var(--ct-surface-soft)',
+                  border: '1px solid var(--ct-accent)',
+                  fontSize: 13,
+                  color: 'var(--ct-text-secondary)',
+                  marginBottom: 14,
+                  lineHeight: 1.5,
+                }}
+              >
+                <strong>News Publisher Access Notice:</strong> You are requesting editorial permissions specifically to
+                create, manage, and submit stories for the <strong>Environmental News</strong> section on CLIMATRUST.
+                Publisher accounts do not grant administrative command center privileges.
+              </div>
+            )}
+
             {error && (
               <div style={{ padding: 11, borderRadius: 9, background: 'rgba(220,38,38,0.14)', color: '#ef4444', fontSize: 13, marginBottom: 14 }}>
                 {error}
@@ -234,6 +258,10 @@ export default function InstitutionalApplyPage() {
               <div className="admin-login-field">
                 <label>Password (min 6 chars) *</label>
                 <input className="a-input" type="password" required value={form.password} onChange={(e) => handleChange('password', e.target.value)} placeholder="••••••••" />
+              </div>
+              <div className="admin-login-field">
+                <label>Confirm Password *</label>
+                <input className="a-input" type="password" required value={form.confirmPassword} onChange={(e) => handleChange('confirmPassword', e.target.value)} placeholder="••••••••" />
               </div>
               <div className="admin-login-field">
                 <label>Institution / Organization Name *</label>

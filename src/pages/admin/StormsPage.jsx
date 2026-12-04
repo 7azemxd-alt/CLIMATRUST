@@ -12,7 +12,7 @@ export default function StormsPage() {
 
   const filtered = useMemo(() => {
     if (basinFilter === 'All') return DEMO_STORMS;
-    return DEMO_STORMS.filter((s) => s.basin === basinFilter);
+    return DEMO_STORMS.filter((s) => s.basin.toLowerCase().includes(basinFilter.toLowerCase()));
   }, [basinFilter]);
 
   return (
@@ -50,7 +50,7 @@ export default function StormsPage() {
       </section>
 
       <div className="admin-filter-bar">
-        {['All', 'North Atlantic', 'Bay of Bengal'].map((b) => (
+        {['All', 'Arabian Sea', 'Eastern Mediterranean'].map((b) => (
           <button
             key={b}
             type="button"

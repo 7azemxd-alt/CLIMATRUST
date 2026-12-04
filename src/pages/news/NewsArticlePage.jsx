@@ -1,14 +1,23 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Clock, Building2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Clock, Building2, MapPin, Eye } from 'lucide-react';
 import NewsLayout from '../../layouts/NewsLayout';
 import DataSourceBadge from '../../components/common/DataSourceBadge';
 import { useNewsStore } from '../../hooks/useNewsStore';
 
 export default function NewsArticlePage() {
   const { id } = useParams();
-  const { publishedArticles } = useNewsStore();
+  const { publishedArticles, incrementArticleView } = useNewsStore();
+  const countedRef = useRef('');
+
   const article = publishedArticles.find((a) => a.id === id);
+
+  useEffect(() => {
+    if (article && countedRef.current !== article.id) {
+      countedRef.current = article.id;
+      incrementArticleView(article.id);
+    }
+  }, [article, incrementArticleView]);
 
   if (!article) {
     return (
@@ -16,10 +25,10 @@ export default function NewsArticlePage() {
         <div className="news-article-detail" style={{ textAlign: 'center' }}>
           <h1>Article Not Available</h1>
           <p style={{ color: 'var(--ct-text-muted)' }}>
-            This article either does not exist or has not yet been approved for public publication.
+            This article either does not exist or has not yet been published to the public News Feed.
           </p>
           <Link to="/news" style={{ color: 'var(--ct-accent)', fontWeight: 700 }}>
-            ← Return to News Desk
+            ← Return to News Feed
           </Link>
         </div>
       </NewsLayout>
@@ -33,13 +42,15 @@ export default function NewsArticlePage() {
       <div style={{ maxWidth: 860, margin: '0 auto 16px' }}>
         <Link to="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, color: 'var(--ct-accent)' }}>
           <ArrowLeft size={16} />
-          <span>Back to CLIMATRUST Dispatch</span>
+          <span>Back to CLIMATRUST News Feed</span>
         </Link>
       </div>
 
       <article className="news-article-detail">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-          <span className="news-kicker" style={{ marginBottom: 0 }}>{article.category}</span>
+          <span className="news-kicker" style={{ marginBottom: 0 }}>
+            {article.category} {article.country ? `· ${article.country}` : ''}
+          </span>
           <DataSourceBadge isLive={false} label="Approved & Published" />
         </div>
 
@@ -50,7 +61,7 @@ export default function NewsArticlePage() {
           style={{
             display: 'flex',
             flexWrap: 'wrap',
-            gap: 18,
+            gap: 16,
             padding: '14px 0',
             marginBottom: 22,
             borderTop: '1px solid var(--ct-border)',
@@ -65,6 +76,10 @@ export default function NewsArticlePage() {
             {article.authorName ? ` · By ${article.authorName}` : ''}
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <MapPin size={15} />
+            {article.country || 'Arab Region'}{article.affectedRegion ? ` (${article.affectedRegion})` : ''}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <Clock size={15} />
             {new Date(article.publishedAt).toLocaleDateString('en-US', {
               weekday: 'short',
@@ -74,17 +89,42 @@ export default function NewsArticlePage() {
             })}{' '}
             · {article.readTime}
           </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <Eye size={14} /> {article.views || 0} views
+          </span>
         </div>
 
-        <div style={{ borderRadius: 6, overflow: 'hidden', marginBottom: 26 }}>
+        <div style={{ borderRadius: 8, overflow: 'hidden', marginBottom: 26 }}>
           <img src={article.image} alt={article.title} style={{ width: '100%', maxHeight: 410, objectFit: 'cover', display: 'block' }} />
         </div>
 
-        <div className="news-article-content">
-          {article.content.map((para, idx) => (
-            <p key={idx}>{para}</p>
-          ))}
-        </div>
+        {article.contentHtml ? (
+          <div className="news-article-content" dangerouslySetInnerHTML={{ __html: article.contentHtml }} />
+        ) : (
+          <div className="news-article-content">
+            {article.content.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+        )}
+
+        {article.additionalImages?.length > 0 && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 22 }}>
+            {article.additionalImages.map((img, i) => (
+              <figure key={i} style={{ margin: 0 }}>
+                <img src={img.url} alt={img.caption || 'Additional media'} style={{ width: '100%', height: 170, objectFit: 'cover', borderRadius: 6 }} />
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {article.videoUrl && (
+          <div style={{ marginTop: 18 }}>
+            <a href={article.videoUrl} target="_blank" rel="noreferrer" className="a-btn a-btn--cyan">
+              Watch Attached Video Briefing →
+            </a>
+          </div>
+        )}
 
         <div
           style={{
@@ -93,34 +133,33 @@ export default function NewsArticlePage() {
             background: 'var(--ct-bg)',
             border: '1px solid var(--ct-border)',
             borderRadius: 8,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: 12,
+            display: 'grid',
+            gap: 10,
           }}
         >
-          <div>
-            <div style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--ct-text-muted)', fontWeight: 700 }}>
-              Sources &amp; References
-            </div>
-            <div style={{ fontSize: 15, fontWeight: 600 }}>{article.sourceName}</div>
+          <div style={{ fontSize: 12, textTransform: 'uppercase', color: 'var(--ct-text-muted)', fontWeight: 700 }}>
+            Sources &amp; References
           </div>
-          <a
-            href={article.sourceUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="a-btn a-btn--primary"
-          >
-            <span>Visit Official Source</span>
-            <ExternalLink size={14} />
-          </a>
+          {(article.references?.length
+            ? article.references
+            : [{ label: article.sourceName, url: article.sourceUrl }]
+          ).map((ref, idx) => (
+            <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ fontSize: 15, fontWeight: 600 }}>{ref.label || ref.url}</div>
+              {ref.url && (
+                <a href={ref.url} target="_blank" rel="noreferrer" className="a-btn a-btn--primary">
+                  <span>Visit Official Source</span>
+                  <ExternalLink size={14} />
+                </a>
+              )}
+            </div>
+          ))}
         </div>
       </article>
 
       <section style={{ maxWidth: 860, margin: '36px auto 0' }}>
         <h2 className="news-section-heading" style={{ fontSize: 22 }}>
-          <span>Related Environmental Stories</span>
+          <span>Related Regional Stories</span>
         </h2>
         <div className="news-cards-grid" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
           {related.map((rel) => (
@@ -129,7 +168,7 @@ export default function NewsArticlePage() {
                 <img src={rel.image} alt={rel.title} />
               </div>
               <div className="news-card-body">
-                <div className="news-kicker">{rel.category}</div>
+                <div className="news-kicker">{rel.category} · {rel.country}</div>
                 <h3 className="news-card-title" style={{ fontSize: 16 }}>
                   <Link to={`/news/article/${rel.id}`}>{rel.title}</Link>
                 </h3>

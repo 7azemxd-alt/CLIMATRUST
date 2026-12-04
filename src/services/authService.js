@@ -232,10 +232,11 @@ export function getStoredSession() {
   }
 }
 
-export function loginDemoAccount({ email, password, remember }, usersList) {
+export function loginDemoAccount({ username, email, password, remember }, usersList) {
   const cleanEmail = (email || '').trim().toLowerCase();
-  if (!cleanEmail || !password || password.trim().length < 4) {
-    return { ok: false, error: 'Please provide an approved email and a password of at least 4 characters.' };
+  const cleanName = (username || '').trim();
+  if (!cleanName || !cleanEmail || !password || password.trim().length < 4) {
+    return { ok: false, error: 'Please enter your username/full name, approved email, and a password of at least 4 characters.' };
   }
 
   const matched = usersList.find((u) => u.email.toLowerCase() === cleanEmail);
@@ -252,11 +253,17 @@ export function loginDemoAccount({ email, password, remember }, usersList) {
 
   const session = {
     id: matched.id,
-    name: matched.fullName,
+    name: cleanName || matched.fullName,
     email: matched.email,
     role: matched.role, // 'admin' | 'publisher'
     institutionName: matched.institutionName,
+    institutionType: matched.institutionType || '',
+    website: matched.website || '',
+    country: matched.country || '',
     department: matched.department,
+    status: matched.status,
+    approvedAt: matched.approvedAt || '',
+    avatar: matched.avatar || '',
     signedInAt: new Date().toISOString(),
     isDemoAuth: true,
   };

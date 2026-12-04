@@ -9,6 +9,7 @@ import {
   Radio,
   FileText,
   Search,
+  MapPin,
 } from 'lucide-react';
 import NewsLayout from '../../layouts/NewsLayout';
 import DataSourceBadge from '../../components/common/DataSourceBadge';
@@ -17,15 +18,16 @@ import {
   NEXT_7_DAYS_OUTLOOK,
   WEEKLY_REPORTS,
 } from '../../data/newsData';
+import { ARAB_COUNTRIES } from '../../data/arabCountries';
 import { useNewsStore, PUBLISHER_CATEGORIES } from '../../hooks/useNewsStore';
 import { fetchUsgsEarthquakes } from '../../services/usgsService';
 import { fetchNasaEonetEvents } from '../../services/eonetService';
 
 const SLUG_TO_CATEGORY = {
-  'climate-change': 'Climate Change',
-  weather: 'Weather and Atmospheric Events',
-  'natural-disasters': 'Natural Disasters',
-  'earth-space': 'Earth & Space',
+  floods: 'Floods',
+  wildfires: 'Wildfires',
+  earthquakes: 'Earthquakes',
+  'climate-change': 'Heatwaves',
 };
 
 export default function NewsHomePage({ mode = 'home' }) {
@@ -36,12 +38,14 @@ export default function NewsHomePage({ mode = 'home' }) {
   const { publishedArticles } = useNewsStore();
 
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCountry, setSelectedCountry] = useState('All');
+  const [relevanceSort, setRelevanceSort] = useState('latest');
   const [timelineFilter, setTimelineFilter] = useState('All');
   const [dateFilter, setDateFilter] = useState('');
   const [localSearch, setLocalSearch] = useState(urlQuery);
 
   const [liveObservations, setLiveObservations] = useState([]);
-  const [liveStatus, setLiveStatus] = useState({ isLive: false, label: 'Loading observations...' });
+  const [liveStatus, setLiveStatus] = useState({ isLive: false, label: 'Loading regional observations...' });
 
   useEffect(() => {
     setLocalSearch(urlQuery);
@@ -58,12 +62,12 @@ export default function NewsHomePage({ mode = 'home' }) {
   useEffect(() => {
     let active = true;
     async function loadNow() {
-      const [eq, eonet] = await Promise.all([fetchUsgsEarthquakes('day'), fetchNasaEonetEvents(10)]);
+      const [eq, eonet] = await Promise.all([fetchUsgsEarthquakes('week'), fetchNasaEonetEvents(60)]);
       if (!active) return;
 
       const eqObs = eq.events.slice(0, 2).map((e) => ({
         id: `live-eq-${e.id}`,
-        kicker: `USGS Seismic · M${e.magnitude}`,
+        kicker: `USGS Regional · M${e.magnitude} · ${e.country}`,
         title: e.place,
         detail: `Depth ${e.depthKm} km · ${new Date(e.time).toLocaleString()}`,
         urgent: e.magnitude >= 5.5,
@@ -71,16 +75,16 @@ export default function NewsHomePage({ mode = 'home' }) {
 
       const eonetObs = eonet.events.slice(0, 2).map((e) => ({
         id: `live-eonet-${e.id}`,
-        kicker: `NASA EONET · ${e.category}`,
+        kicker: `NASA EONET · ${e.category} · ${e.country}`,
         title: e.title,
-        detail: `Verified observation · ${new Date(e.date).toLocaleDateString()}`,
+        detail: `Regional observation · ${new Date(e.date).toLocaleDateString()}`,
         urgent: false,
       }));
 
       setLiveObservations([...eqObs, ...eonetObs]);
       setLiveStatus({
         isLive: eq.isLive || eonet.isLive,
-        label: eq.isLive || eonet.isLive ? 'Live Public Observations (USGS / NASA EONET)' : 'Sample Observation Feed',
+        label: eq.isLive || eonet.isLive ? 'Live Arab Region Feed (USGS / EONET)' : 'Regional Observation Sample',
       });
     }
     loadNow();
@@ -89,35 +93,23 @@ export default function NewsHomePage({ mode = 'home' }) {
     };
   }, []);
 
-  const availableCategories = useMemo(() => {
-    const used = new Set(publishedArticles.map((a) => a.category));
-    const merged = Array.from(new Set([...PUBLISHER_CATEGORIES, ...used]));
-    return ['All', ...merged.filter((c) => used.has(c) || PUBLISHER_CATEGORIES.includes(c))];
-  }, [publishedArticles]);
-
   const featuredArticle = publishedArticles.find((a) => a.featured) || publishedArticles[0];
 
   const filteredArticles = useMemo(() => {
     let list = [...publishedArticles];
 
-    if (mode === 'latest') {
-      list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+    if (selectedCategory !== 'All') {
+      if (selectedCategory === 'Floods') {
+        list = list.filter((a) => a.category === 'Floods' || a.category === 'Storms');
+      } else if (selectedCategory === 'Heatwaves') {
+        list = list.filter((a) => a.category === 'Heatwaves' || a.category === 'Climate Change');
+      } else {
+        list = list.filter((a) => a.category === selectedCategory);
+      }
     }
 
-    if (selectedCategory === 'Earth & Space') {
-      list = list.filter(
-        (a) =>
-          a.category === 'Earth and Environment' ||
-          a.category === 'Science and Research' ||
-          a.category === 'Satellite Discoveries' ||
-          a.category === 'Environmental Research'
-      );
-    } else if (selectedCategory === 'Weather and Atmospheric Events') {
-      list = list.filter(
-        (a) => a.category === 'Weather and Atmospheric Events' || a.category === 'Extreme Weather'
-      );
-    } else if (selectedCategory !== 'All') {
-      list = list.filter((a) => a.category === selectedCategory);
+    if (selectedCountry !== 'All') {
+      list = list.filter((a) => (a.country || '').toLowerCase() === selectedCountry.toLowerCase());
     }
 
     const q = (mode === 'search' ? urlQuery : localSearch).trim().toLowerCase();
@@ -127,6 +119,7 @@ export default function NewsHomePage({ mode = 'home' }) {
           a.title.toLowerCase().includes(q) ||
           a.summary.toLowerCase().includes(q) ||
           a.category.toLowerCase().includes(q) ||
+          (a.country || '').toLowerCase().includes(q) ||
           (a.publisher || '').toLowerCase().includes(q)
       );
     }
@@ -135,22 +128,30 @@ export default function NewsHomePage({ mode = 'home' }) {
       list = list.filter((a) => a.publishedAt.startsWith(dateFilter));
     }
 
+    if (relevanceSort === 'views') {
+      list.sort((a, b) => (b.views || 0) - (a.views || 0));
+    } else if (relevanceSort === 'featured') {
+      list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+    } else {
+      list.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+    }
+
     return list;
-  }, [publishedArticles, mode, selectedCategory, urlQuery, localSearch, dateFilter]);
+  }, [publishedArticles, mode, selectedCategory, selectedCountry, relevanceSort, urlQuery, localSearch, dateFilter]);
 
   const filteredTimeline = useMemo(() => {
     if (timelineFilter === 'All') return LAST_7_DAYS_TIMELINE;
     return LAST_7_DAYS_TIMELINE.filter((item) => item.category === timelineFilter);
   }, [timelineFilter]);
 
-  const timelineTypes = ['All', 'Earthquake', 'Flood', 'Wildfire', 'Storm', 'Heatwave', 'Volcanic Activity', 'Climate Announcement'];
+  const timelineTypes = ['All', 'Floods', 'Wildfires', 'Earthquakes', 'Extreme Weather', 'Heatwaves', 'Storms'];
 
   if (mode === 'weekly') {
     return (
       <NewsLayout>
         <h2 className="news-section-heading">
-          <span>Weekly Environmental &amp; Hazard Reports</span>
-          <DataSourceBadge isLive={false} label="Editorial Synthesis Archive" />
+          <span>Weekly Arab Region Environmental &amp; Hazard Reports</span>
+          <DataSourceBadge isLive={false} label="Regional Editorial Synthesis" />
         </h2>
         <div style={{ display: 'grid', gap: 20 }}>
           {WEEKLY_REPORTS.map((rep) => (
@@ -183,8 +184,8 @@ export default function NewsHomePage({ mode = 'home' }) {
             </div>
             <div className="news-featured-body">
               <div className="news-kicker">
-                <span>Featured Report · {featuredArticle.category}</span>
-                <DataSourceBadge isLive={false} label="Approved & Published" />
+                <span>Featured · {featuredArticle.category} · {featuredArticle.country || 'Arab Region'}</span>
+                <DataSourceBadge isLive={false} label="Published Story" />
               </div>
               <h2 className="news-featured-title">{featuredArticle.title}</h2>
               <p className="news-summary">{featuredArticle.summary}</p>
@@ -218,49 +219,58 @@ export default function NewsHomePage({ mode = 'home' }) {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '2px solid var(--ct-border-strong)', paddingBottom: 8 }}>
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 22, margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Radio size={18} color="#E5A63B" />
-                <span>What&apos;s Happening Now?</span>
+                <span>What&apos;s Happening in the Region?</span>
               </h3>
             </div>
             <DataSourceBadge isLive={liveStatus.isLive} label={liveStatus.label} />
 
             {publishedArticles.filter((a) => a.breaking).map((b) => (
               <Link key={b.id} to={`/news/article/${b.id}`} className="news-now-item news-now-item--urgent">
-                <div className="news-kicker news-kicker--breaking">Breaking · {b.category}</div>
+                <div className="news-kicker news-kicker--breaking">Breaking · {b.country || 'Arab Region'} · {b.category}</div>
                 <h4>{b.title}</h4>
                 <p>{b.summary}</p>
               </Link>
             ))}
 
-            {liveObservations.map((obs) => (
-              <div key={obs.id} className={`news-now-item ${obs.urgent ? 'news-now-item--urgent' : ''}`}>
-                <div className="news-kicker">{obs.kicker}</div>
-                <h4>{obs.title}</h4>
-                <p>{obs.detail}</p>
+            {liveObservations.length === 0 ? (
+              <div className="news-now-item">
+                <div className="news-kicker">Regional Telemetry</div>
+                <h4>No major live USGS/EONET alerts active right now</h4>
+                <p>Monitoring continues across all 22 Arab League countries.</p>
               </div>
-            ))}
+            ) : (
+              liveObservations.map((obs) => (
+                <div key={obs.id} className={`news-now-item ${obs.urgent ? 'news-now-item--urgent' : ''}`}>
+                  <div className="news-kicker">{obs.kicker}</div>
+                  <h4>{obs.title}</h4>
+                  <p>{obs.detail}</p>
+                </div>
+              ))
+            )}
           </aside>
         </section>
       )}
 
+      {/* Filters: Hazard Category + Arab Country + Date + Relevance */}
       <section style={{ marginBottom: 24 }}>
         <h2 className="news-section-heading">
           <span>
             {mode === 'search'
               ? `Search Results${urlQuery ? ` for "${urlQuery}"` : ''}`
               : mode === 'latest'
-              ? 'Latest Published Dispatches'
+              ? 'Latest Arab World Dispatches'
               : selectedCategory !== 'All'
-              ? selectedCategory
-              : 'All Published Environmental Coverage'}
+              ? `${selectedCategory} Coverage`
+              : 'Regional Environmental News Feed'}
           </span>
           <span style={{ fontSize: 13, fontFamily: 'var(--font-sans)', fontWeight: 500, color: 'var(--ct-text-muted)' }}>
-            {filteredArticles.length} published articles
+            {filteredArticles.length} published stories
           </span>
         </h2>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
-            {availableCategories.slice(0, 11).map((cat) => (
+            {['All', ...PUBLISHER_CATEGORIES.slice(0, 8)].map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -282,6 +292,31 @@ export default function NewsHomePage({ mode = 'home' }) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <select
+              className="ct-input"
+              style={{ padding: '6px 10px', fontSize: 12.5 }}
+              value={selectedCountry}
+              onChange={(e) => setSelectedCountry(e.target.value)}
+              aria-label="Filter news by Arab country"
+            >
+              <option value="All">All 22 Arab Countries</option>
+              {ARAB_COUNTRIES.map((c) => (
+                <option key={c.id} value={c.name}>{c.name}</option>
+              ))}
+            </select>
+
+            <select
+              className="ct-input"
+              style={{ padding: '6px 10px', fontSize: 12.5 }}
+              value={relevanceSort}
+              onChange={(e) => setRelevanceSort(e.target.value)}
+              aria-label="Sort news by relevance"
+            >
+              <option value="latest">Latest First</option>
+              <option value="views">Most Viewed</option>
+              <option value="featured">Featured Priority</option>
+            </select>
+
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--ct-text-muted)' }}>
               <Calendar size={14} />
               <input
@@ -302,6 +337,7 @@ export default function NewsHomePage({ mode = 'home' }) {
                 </button>
               )}
             </div>
+
             {mode === 'search' && (
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <Search size={14} color="var(--ct-text-muted)" />
@@ -325,12 +361,13 @@ export default function NewsHomePage({ mode = 'home' }) {
       {filteredArticles.length === 0 ? (
         <div className="news-panel" style={{ textAlign: 'center', padding: 48, marginBottom: 40 }}>
           <p style={{ fontSize: 16, color: 'var(--ct-text-muted)', margin: '0 0 12px' }}>
-            No published articles matched your current category, date, or search filter.
+            No published articles matched your current country, category, date, or search filter.
           </p>
           <button
             type="button"
             onClick={() => {
               setSelectedCategory('All');
+              setSelectedCountry('All');
               setDateFilter('');
               setLocalSearch('');
               setSearchParams({});
@@ -350,7 +387,12 @@ export default function NewsHomePage({ mode = 'home' }) {
                 </div>
                 <div className="news-card-body">
                   <div>
-                    <div className="news-kicker">{article.category}</div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <span className="news-kicker" style={{ marginBottom: 0 }}>{article.category}</span>
+                      <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ct-text-muted)', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                        <MapPin size={11} /> {article.country || 'Arab Region'}
+                      </span>
+                    </div>
                     <h3 className="news-card-title">
                       <Link to={`/news/article/${article.id}`}>{article.title}</Link>
                     </h3>
@@ -366,14 +408,14 @@ export default function NewsHomePage({ mode = 'home' }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  fontSize: 12.5,
+                  fontSize: 12,
                   color: 'var(--ct-text-muted)',
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                   <Clock size={13} />
                   {new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} ·{' '}
-                  {article.readTime}
+                  {article.publisher}
                 </span>
                 <Link to={`/news/article/${article.id}`} style={{ fontWeight: 700, color: 'var(--ct-accent)' }}>
                   Read More →
@@ -384,10 +426,44 @@ export default function NewsHomePage({ mode = 'home' }) {
         </section>
       )}
 
+      {/* Trending Environmental Articles Strip */}
+      {mode === 'home' && publishedArticles.length > 0 && (
+        <section style={{ marginBottom: 30 }}>
+          <h2 className="news-section-heading" style={{ fontSize: 20 }}>
+            <span>Trending Environmental Stories</span>
+            <span style={{ fontSize: 12, fontFamily: 'var(--font-sans)', fontWeight: 500, color: 'var(--ct-text-muted)' }}>
+              Ranked by reader views &amp; featured briefings
+            </span>
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 14 }}>
+            {[...publishedArticles]
+              .sort((a, b) => (b.views || 0) - (a.views || 0) || Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+              .slice(0, 3)
+              .map((tr, i) => (
+                <Link
+                  key={tr.id}
+                  to={`/news/article/${tr.id}`}
+                  className="news-now-item"
+                  style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 6 }}
+                >
+                  <div>
+                    <div className="news-kicker">#{i + 1} Trending · {tr.category}</div>
+                    <h4 style={{ margin: '2px 0 4px' }}>{tr.title}</h4>
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--ct-text-muted)' }}>
+                    {tr.country || 'Arab Region'} · {tr.views || 0} views
+                  </div>
+                </Link>
+              ))}
+          </div>
+        </section>
+      )}
+
+      {/* Last 7 Days & Next 7 Days */}
       <section className="news-briefings-grid">
         <div className="news-panel">
           <h2 className="news-section-heading" style={{ fontSize: 21 }}>
-            <span>What Happened During the Last 7 Days?</span>
+            <span>Last 7 Days Across the Arab Region</span>
             <DataSourceBadge isLive={false} label="Chronological Briefing" />
           </h2>
 
@@ -432,7 +508,7 @@ export default function NewsHomePage({ mode = 'home' }) {
 
         <div className="news-panel">
           <h2 className="news-section-heading" style={{ fontSize: 21 }}>
-            <span>What&apos;s Expected During the Next 7 Days?</span>
+            <span>Next 7 Days Meteorological Outlook</span>
             <DataSourceBadge isLive={false} label="Official Forecast Summary" />
           </h2>
 
@@ -459,7 +535,7 @@ export default function NewsHomePage({ mode = 'home' }) {
               <Info size={16} style={{ flexShrink: 0, marginTop: 2 }} />
               <span>
                 <strong>Scientific Integrity Notice:</strong> 7-day outlooks cover meteorological phenomena only.
-                CLIMATRUST never displays invented predictions for earthquakes or volcanic eruptions.
+                CLIMATRUST never publishes invented earthquake predictions.
               </span>
             </div>
           </div>

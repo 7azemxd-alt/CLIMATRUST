@@ -73,9 +73,9 @@ export function RiskAssessmentPage() {
 
 export function EarlyWarningPage() {
   const [alerts, setAlerts] = useState([
-    { id: 'EWC-901', title: 'Kelantan Basin Flood Escalation', region: 'Malaysia', level: 'critical', acknowledged: false },
-    { id: 'EWC-902', title: 'Extratropical System BOREAS Gale Warning', region: 'North Atlantic / Ireland', level: 'critical', acknowledged: false },
-    { id: 'EWC-903', title: 'Gran Chaco Heat & Fire-Weather Watch', region: 'Northern Argentina / Paraguay', level: 'warning', acknowledged: true },
+    { id: 'EWC-901', title: 'Blue Nile & Khartoum Floodplain Escalation', region: 'Sudan', level: 'critical', acknowledged: false },
+    { id: 'EWC-902', title: 'Arabian Sea Tropical Low Coastal Swell Watch', region: 'Oman / Yemen', level: 'critical', acknowledged: false },
+    { id: 'EWC-903', title: 'Shamal Dust & Heat Corridor Advisory', region: 'Iraq / Kuwait', level: 'warning', acknowledged: true },
   ]);
 
   const toggleAck = (id) => {

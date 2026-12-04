@@ -7,6 +7,12 @@ import ProtectedAdminRoute from './components/common/ProtectedAdminRoute';
 
 import LandingPage from './pages/LandingPage';
 import VisitorHomePage from './pages/visitor/VisitorHomePage';
+import {
+  PublicLiveMapPage,
+  PublicHazardsPage,
+  PublicRegionalInsightsPage,
+  AboutClimatrustPage,
+} from './pages/public/PublicPages';
 import NewsHomePage from './pages/news/NewsHomePage';
 import NewsArticlePage from './pages/news/NewsArticlePage';
 import InstitutionalApplyPage from './pages/auth/InstitutionalApplyPage';
@@ -21,7 +27,6 @@ import EarthquakesPage from './pages/admin/EarthquakesPage';
 import ExtremeWeatherPage from './pages/admin/ExtremeWeatherPage';
 import HeatwavesPage from './pages/admin/HeatwavesPage';
 import StormsPage from './pages/admin/StormsPage';
-import VolcanoesPage from './pages/admin/VolcanoesPage';
 import AiIntelligencePage from './pages/admin/AiIntelligencePage';
 import DatasetsPage from './pages/admin/DatasetsPage';
 import DatasetDetailPage from './pages/admin/DatasetDetailPage';
@@ -43,7 +48,7 @@ import {
 import PublisherOverviewPage from './pages/publisher/PublisherOverviewPage';
 import PublisherArticlesPage from './pages/publisher/PublisherArticlesPage';
 import PublisherEditorPage from './pages/publisher/PublisherEditorPage';
-import PublisherAnalyticsPage from './pages/publisher/PublisherAnalyticsPage';
+import PublisherProfilePage from './pages/publisher/PublisherProfilePage';
 
 export default function App() {
   return (
@@ -55,10 +60,14 @@ export default function App() {
               {/* Entry Screen */}
               <Route path="/" element={<LandingPage />} />
 
-              {/* Visitor Mode */}
+              {/* Public & Visitor Routes (Arab World Scope) */}
               <Route path="/visitor" element={<VisitorHomePage />} />
+              <Route path="/map" element={<PublicLiveMapPage />} />
+              <Route path="/hazards" element={<PublicHazardsPage />} />
+              <Route path="/insights" element={<PublicRegionalInsightsPage />} />
+              <Route path="/about" element={<AboutClimatrustPage />} />
 
-              {/* Public News Desk */}
+              {/* Public Environmental News Desk */}
               <Route path="/news" element={<NewsHomePage mode="home" />} />
               <Route path="/news/latest" element={<NewsHomePage mode="latest" />} />
               <Route path="/news/category/:slug" element={<NewsHomePage mode="category" />} />
@@ -66,51 +75,22 @@ export default function App() {
               <Route path="/news/search" element={<NewsHomePage mode="search" />} />
               <Route path="/news/article/:id" element={<NewsArticlePage />} />
 
-              {/* Institutional Access Application & Sign In */}
+              {/* Institutional Access Application & Role Sign In */}
               <Route path="/apply" element={<InstitutionalApplyPage />} />
               <Route path="/admin/login" element={<AdminLoginPage />} />
 
-              {/* Protected News Publisher Routes */}
-              <Route
-                path="/publisher"
-                element={
-                  <ProtectedAdminRoute allowedRoles={['publisher', 'admin']}>
-                    <PublisherOverviewPage />
-                  </ProtectedAdminRoute>
-                }
-              />
-              <Route
-                path="/publisher/articles"
-                element={
-                  <ProtectedAdminRoute allowedRoles={['publisher', 'admin']}>
-                    <PublisherArticlesPage />
-                  </ProtectedAdminRoute>
-                }
-              />
-              <Route
-                path="/publisher/editor"
-                element={
-                  <ProtectedAdminRoute allowedRoles={['publisher', 'admin']}>
-                    <PublisherEditorPage />
-                  </ProtectedAdminRoute>
-                }
-              />
-              <Route
-                path="/publisher/editor/:id"
-                element={
-                  <ProtectedAdminRoute allowedRoles={['publisher', 'admin']}>
-                    <PublisherEditorPage />
-                  </ProtectedAdminRoute>
-                }
-              />
-              <Route
-                path="/publisher/analytics"
-                element={
-                  <ProtectedAdminRoute allowedRoles={['publisher', 'admin']}>
-                    <PublisherAnalyticsPage />
-                  </ProtectedAdminRoute>
-                }
-              />
+              {/* Dedicated News Publisher Portal (Strictly Isolated from Admin Routes) */}
+              <Route path="/publisher" element={<Navigate to="/publisher/news-desk" replace />} />
+              <Route path="/publisher/news-desk" element={<ProtectedAdminRoute allowedRoles={['publisher']}><PublisherOverviewPage /></ProtectedAdminRoute>} />
+              <Route path="/publisher/my-articles" element={<ProtectedAdminRoute allowedRoles={['publisher']}><PublisherArticlesPage initialFilter="All" /></ProtectedAdminRoute>} />
+              <Route path="/publisher/drafts" element={<ProtectedAdminRoute allowedRoles={['publisher']}><PublisherArticlesPage initialFilter="Draft" /></ProtectedAdminRoute>} />
+              <Route path="/publisher/published" element={<ProtectedAdminRoute allowedRoles={['publisher']}><PublisherArticlesPage initialFilter="Published" /></ProtectedAdminRoute>} />
+              <Route path="/publisher/profile" element={<ProtectedAdminRoute allowedRoles={['publisher']}><PublisherProfilePage /></ProtectedAdminRoute>} />
+              <Route path="/publisher/create" element={<ProtectedAdminRoute allowedRoles={['publisher']}><PublisherEditorPage /></ProtectedAdminRoute>} />
+              <Route path="/publisher/edit/:id" element={<ProtectedAdminRoute allowedRoles={['publisher']}><PublisherEditorPage /></ProtectedAdminRoute>} />
+
+              {/* Legacy /news-desk alias redirects to canonical /publisher/news-desk */}
+              <Route path="/news-desk/*" element={<Navigate to="/publisher/news-desk" replace />} />
 
               {/* Protected Institutional Administrator Routes */}
               <Route path="/admin" element={<ProtectedAdminRoute allowedRoles={['admin']}><AdminOverviewPage /></ProtectedAdminRoute>} />
@@ -122,7 +102,6 @@ export default function App() {
               <Route path="/admin/extreme-weather" element={<ProtectedAdminRoute allowedRoles={['admin']}><ExtremeWeatherPage /></ProtectedAdminRoute>} />
               <Route path="/admin/heatwaves" element={<ProtectedAdminRoute allowedRoles={['admin']}><HeatwavesPage /></ProtectedAdminRoute>} />
               <Route path="/admin/storms" element={<ProtectedAdminRoute allowedRoles={['admin']}><StormsPage /></ProtectedAdminRoute>} />
-              <Route path="/admin/volcanoes" element={<ProtectedAdminRoute allowedRoles={['admin']}><VolcanoesPage /></ProtectedAdminRoute>} />
               <Route path="/admin/ai" element={<ProtectedAdminRoute allowedRoles={['admin']}><AiIntelligencePage /></ProtectedAdminRoute>} />
               <Route path="/admin/risk-assessment" element={<ProtectedAdminRoute allowedRoles={['admin']}><RiskAssessmentPage /></ProtectedAdminRoute>} />
               <Route path="/admin/early-warning" element={<ProtectedAdminRoute allowedRoles={['admin']}><EarlyWarningPage /></ProtectedAdminRoute>} />

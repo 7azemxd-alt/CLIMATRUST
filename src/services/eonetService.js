@@ -1,41 +1,34 @@
 import axios from 'axios';
+import { isWithinArabWorld, findArabCountryByCoords } from '../data/arabCountries';
 
 const EONET_URL = 'https://eonet.gsfc.nasa.gov/api/v3/events';
 
-const FALLBACK_EONET = [
+const FALLBACK_ARAB_EONET = [
   {
-    id: 'EONET-DEMO-1',
-    title: 'North Atlantic Extratropical Storm System',
+    id: 'EONET-ARAB-1',
+    title: 'Arabian Sea Tropical Disturbance near Dhofar Coast',
     category: 'Severe Storms',
     categoryId: 'severeStorms',
-    date: '2026-12-02T12:00:00Z',
-    lat: 54.6,
-    lng: -14.2,
+    country: 'Oman',
+    date: '2026-12-03T12:00:00Z',
+    lat: 17.02,
+    lng: 54.09,
     link: 'https://eonet.gsfc.nasa.gov/',
   },
   {
-    id: 'EONET-DEMO-2',
-    title: 'Mount Etna Volcanic Activity',
-    category: 'Volcanoes',
-    categoryId: 'volcanoes',
-    date: '2026-12-01T18:00:00Z',
-    lat: 37.75,
-    lng: 14.99,
-    link: 'https://eonet.gsfc.nasa.gov/',
-  },
-  {
-    id: 'EONET-DEMO-3',
-    title: 'Queensland Bushfire Complex',
+    id: 'EONET-ARAB-2',
+    title: 'Kabylie Mountain Brushfire Thermal Cluster',
     category: 'Wildfires',
     categoryId: 'wildfires',
-    date: '2026-12-02T08:00:00Z',
-    lat: -25.05,
-    lng: 148.22,
+    country: 'Algeria',
+    date: '2026-12-02T15:00:00Z',
+    lat: 36.71,
+    lng: 4.05,
     link: 'https://eonet.gsfc.nasa.gov/',
   },
 ];
 
-export async function fetchNasaEonetEvents(limit = 35) {
+export async function fetchNasaEonetEvents(limit = 60) {
   try {
     const { data } = await axios.get(EONET_URL, {
       params: { status: 'open', limit },
@@ -44,15 +37,21 @@ export async function fetchNasaEonetEvents(limit = 35) {
 
     const parsed = [];
     for (const ev of data.events || []) {
+      const cat = ev.categories?.[0];
+      // Strictly exclude volcanoes per CLIMATRUST regional scope
+      if (cat?.id === 'volcanoes') continue;
       const geom = ev.geometry?.[ev.geometry.length - 1];
       if (!geom || geom.type !== 'Point' || !Array.isArray(geom.coordinates)) continue;
       const [lng, lat] = geom.coordinates;
-      const cat = ev.categories?.[0];
+      if (!isWithinArabWorld(lat, lng)) continue;
+
+      const countryObj = findArabCountryByCoords(lat, lng);
       parsed.push({
         id: ev.id,
         title: ev.title,
         category: cat?.title || 'Natural Event',
         categoryId: cat?.id || 'other',
+        country: countryObj?.name || 'Arab Region',
         date: geom.date || new Date().toISOString(),
         lat,
         lng,
@@ -62,14 +61,14 @@ export async function fetchNasaEonetEvents(limit = 35) {
 
     return {
       isLive: true,
-      sourceLabel: 'Live Public API · NASA EONET v3',
+      sourceLabel: 'Live Public API · NASA EONET v3 (Arab League Region)',
       events: parsed,
     };
   } catch {
     return {
       isLive: false,
       sourceLabel: 'Demonstration Event Sample (EONET Offline Fallback)',
-      events: FALLBACK_EONET,
+      events: FALLBACK_ARAB_EONET,
     };
   }
 }

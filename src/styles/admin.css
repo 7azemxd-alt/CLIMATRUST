@@ -4,16 +4,17 @@
 
 .admin-shell {
   min-height: 100vh;
-  background: var(--ct-bg);
+  background: transparent;
   color: var(--ct-text);
   display: flex;
-  transition: background-color 0.25s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .admin-sidebar {
   width: 270px;
   flex-shrink: 0;
-  background: var(--ct-bg-elevated);
+  background: var(--ct-topbar-bg);
+  backdrop-filter: blur(14px);
   border-right: 1px solid var(--ct-border);
   display: flex;
   flex-direction: column;
@@ -190,6 +191,7 @@
 
 .admin-kpi-card {
   background: var(--ct-surface);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--ct-border);
   border-radius: 13px;
   padding: 16px 18px;
@@ -221,6 +223,7 @@
 
 .admin-panel {
   background: var(--ct-surface);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--ct-border);
   border-radius: 14px;
   padding: 18px 20px;
@@ -283,8 +286,14 @@
 
 .a-btn--cyan {
   background: var(--ct-surface-soft);
-  color: var(--ct-accent);
-  border-color: var(--ct-accent);
+  color: var(--ct-text);
+  border-color: var(--ct-accent-support);
+}
+
+[data-theme='dark'] .a-btn--cyan {
+  background: rgba(22, 140, 145, 0.36);
+  color: #f5f8f5;
+  border-color: #43a66c;
 }
 
 .a-btn--primary {
@@ -401,12 +410,7 @@
 /* Auth & Institutional Application Screens with Earth-from-Space Backdrop */
 .admin-login-page {
   min-height: 100vh;
-  background-color: #071512;
-  background-image:
-    linear-gradient(135deg, rgba(7, 21, 18, 0.88) 0%, rgba(18, 61, 50, 0.72) 55%, rgba(7, 21, 18, 0.92) 100%),
-    url('/images/earth-horizon.jpg');
-  background-size: cover;
-  background-position: center;
+  background: transparent;
   color: var(--ct-text);
   display: grid;
   place-items: center;
@@ -417,10 +421,11 @@
   width: 100%;
   max-width: 500px;
   background: var(--ct-surface);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--ct-border);
   border-radius: 18px;
   padding: 30px;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
 }
 
 .admin-login-card--wide {

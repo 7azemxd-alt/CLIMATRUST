@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ShieldAlert, Lock, Mail, ArrowRight, Info, ArrowLeft, Feather, UserPlus } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { ShieldAlert, Lock, Mail, User, ArrowRight, Info, ArrowLeft, Feather, UserPlus } from 'lucide-react';
 import BrandMark from '../../components/common/BrandMark';
 import ThemeSelector from '../../components/common/ThemeSelector';
 import { useAuth } from '../../hooks/useAuth';
@@ -9,30 +9,64 @@ export default function AdminLoginPage() {
   const { isAuthenticated, role, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const requestedRole = searchParams.get('role') === 'publisher' ? 'publisher' : 'admin';
 
-  const [email, setEmail] = useState('analyst@climatrust.demo');
+  const [loginMode, setLoginMode] = useState(requestedRole);
+  const [username, setUsername] = useState(
+    requestedRole === 'publisher' ? 'Tariq El-Masry' : 'Dr. Elena Vance'
+  );
+  const [email, setEmail] = useState(
+    requestedRole === 'publisher' ? 'editor@climatrust.demo' : 'analyst@climatrust.demo'
+  );
   const [password, setPassword] = useState('climatrust-demo');
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [forgotOpen, setForgotOpen] = useState(false);
   const [forgotSent, setForgotSent] = useState(false);
 
+  useEffect(() => {
+    if (requestedRole === 'publisher') {
+      setLoginMode('publisher');
+      setUsername('Tariq El-Masry');
+      setEmail('editor@climatrust.demo');
+    }
+  }, [requestedRole]);
+
   if (isAuthenticated) {
-    const fallbackDest = role === 'publisher' ? '/publisher' : '/admin';
+    const fallbackDest = role === 'publisher' ? '/publisher/news-desk' : '/admin';
     const dest = location.state?.from || fallbackDest;
     return <Navigate to={dest} replace />;
   }
 
+  const switchRoleMode = (target) => {
+    setLoginMode(target);
+    setError('');
+    if (target === 'publisher') {
+      setUsername('Tariq El-Masry');
+      setEmail('editor@climatrust.demo');
+      setPassword('climatrust-demo');
+    } else {
+      setUsername('Dr. Elena Vance');
+      setEmail('analyst@climatrust.demo');
+      setPassword('climatrust-demo');
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
-    const res = login({ email, password, remember });
+    const res = login({ username, email, password, remember });
     if (!res.ok) {
       setError(res.error);
       return;
     }
-    const defaultDest = res.session.role === 'publisher' ? '/publisher' : '/admin';
-    const dest = location.state?.from || defaultDest;
+    // News Publishers go straight into the dedicated News Desk
+    if (res.session.role === 'publisher') {
+      navigate('/publisher/news-desk', { replace: true });
+      return;
+    }
+    const dest = location.state?.from || '/admin';
     navigate(dest, { replace: true });
   };
 
@@ -51,10 +85,12 @@ export default function AdminLoginPage() {
           <BrandMark size={40} />
           <div>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 21, margin: 0, letterSpacing: '0.06em' }}>
-              CLIMATRUST PORTAL
+              {loginMode === 'publisher' ? 'NEWS PUBLISHER SIGN IN' : 'CLIMATRUST PORTAL'}
             </h1>
             <div style={{ fontSize: 12, color: 'var(--ct-accent)', fontWeight: 600 }}>
-              Approved Institutional Admin &amp; News Publisher Sign In
+              {loginMode === 'publisher'
+                ? 'Sign in with your verified credentials to enter the News Desk'
+                : 'Approved Institutional Admin & News Publisher Sign In'}
             </div>
           </div>
         </div>
@@ -75,38 +111,30 @@ export default function AdminLoginPage() {
         >
           <Info size={16} style={{ flexShrink: 0, marginTop: 2, color: 'var(--ct-accent)' }} />
           <span>
-            <strong>Frontend Demonstration Auth:</strong> Select a pre-approved demo role below, or submit a new
-            institutional application (approval required before access is granted).
+            <strong>Role-Based Sign In:</strong> Both Institutional Administrators and News Publishers sign in with
+            username, institutional email, and password. Publishers are redirected straight into the News Desk.
           </span>
         </div>
 
-        {/* Quick-fill Demo Role Switcher */}
+        {/* Role Selector Tabs */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 16 }}>
           <button
             type="button"
-            className={`a-btn ${email === 'analyst@climatrust.demo' ? 'a-btn--cyan' : ''}`}
-            onClick={() => {
-              setEmail('analyst@climatrust.demo');
-              setPassword('climatrust-demo');
-              setError('');
-            }}
+            className={`a-btn ${loginMode === 'admin' ? 'a-btn--cyan' : ''}`}
+            onClick={() => switchRoleMode('admin')}
             style={{ justifyContent: 'center' }}
           >
             <ShieldAlert size={14} />
-            <span>Demo Admin</span>
+            <span>Institutional Admin</span>
           </button>
           <button
             type="button"
-            className={`a-btn ${email === 'editor@climatrust.demo' ? 'a-btn--cyan' : ''}`}
-            onClick={() => {
-              setEmail('editor@climatrust.demo');
-              setPassword('climatrust-demo');
-              setError('');
-            }}
+            className={`a-btn ${loginMode === 'publisher' ? 'a-btn--cyan' : ''}`}
+            onClick={() => switchRoleMode('publisher')}
             style={{ justifyContent: 'center' }}
           >
             <Feather size={14} />
-            <span>Demo Publisher</span>
+            <span>News Publisher</span>
           </button>
         </div>
 
@@ -127,6 +155,23 @@ export default function AdminLoginPage() {
         )}
 
         <form onSubmit={handleSubmit}>
+          <div className="admin-login-field">
+            <label htmlFor="login-username">Username / Full Name</label>
+            <div style={{ position: 'relative' }}>
+              <User size={15} style={{ position: 'absolute', left: 12, top: 11, color: 'var(--ct-text-muted)' }} />
+              <input
+                id="login-username"
+                type="text"
+                className="a-input"
+                style={{ width: '100%', paddingLeft: 36 }}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Your display name"
+                required
+              />
+            </div>
+          </div>
+
           <div className="admin-login-field">
             <label htmlFor="admin-email">Institutional Email</label>
             <div style={{ position: 'relative' }}>
@@ -214,7 +259,7 @@ export default function AdminLoginPage() {
             className="a-btn a-btn--primary"
             style={{ width: '100%', justifyContent: 'center', padding: '11px 16px', fontSize: 14 }}
           >
-            <span>Sign In to Approved Portal</span>
+            <span>{loginMode === 'publisher' ? 'Sign In & Enter News Desk' : 'Sign In to Admin Portal'}</span>
             <ArrowRight size={15} />
           </button>
         </form>

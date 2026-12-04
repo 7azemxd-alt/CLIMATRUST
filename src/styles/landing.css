@@ -4,12 +4,7 @@
 
 .landing-page {
   min-height: 100vh;
-  background-color: #071512;
-  background-image:
-    linear-gradient(180deg, rgba(7, 21, 18, 0.72) 0%, rgba(7, 21, 18, 0.56) 45%, rgba(7, 21, 18, 0.92) 100%),
-    url('/images/earth-orbit-emerald.jpg');
-  background-size: cover;
-  background-position: center;
+  background: transparent;
   color: #f5f8f5;
   position: relative;
   overflow-x: hidden;
@@ -19,9 +14,55 @@
 }
 
 [data-theme='light'] .landing-page {
-  background-image:
-    linear-gradient(180deg, rgba(18, 61, 50, 0.62) 0%, rgba(7, 87, 71, 0.48) 45%, rgba(7, 21, 18, 0.88) 100%),
-    url('/images/earth-horizon.jpg');
+  color: #071512;
+}
+
+[data-theme='light'] .landing-brand-name,
+[data-theme='light'] .landing-title,
+[data-theme='light'] .landing-tagline,
+[data-theme='light'] .landing-description {
+  color: #071512;
+  text-shadow: none;
+}
+
+[data-theme='light'] .landing-brand-sub,
+[data-theme='light'] .landing-footer {
+  color: #123d32;
+}
+
+[data-theme='light'] .landing-eyebrow {
+  background: rgba(220, 239, 227, 0.85);
+  border-color: #075747;
+  color: #075747;
+}
+
+[data-theme='light'] .landing-nav-link {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #b6d4c3;
+  color: #071512;
+}
+
+[data-theme='light'] .portal-card,
+[data-theme='light'] .landing-news-strip {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: #b6d4c3;
+  color: #071512;
+}
+
+[data-theme='light'] .portal-card h2,
+[data-theme='light'] .landing-news-strip h3 {
+  color: #071512;
+}
+
+[data-theme='light'] .portal-card p,
+[data-theme='light'] .portal-features li,
+[data-theme='light'] .landing-news-strip p {
+  color: #123d32;
+}
+
+[data-theme='light'] .portal-pill {
+  background: #dcefe3;
+  color: #075747;
 }
 
 .landing-grid-overlay {

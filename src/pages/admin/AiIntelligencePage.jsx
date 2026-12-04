@@ -25,12 +25,12 @@ export default function AiIntelligencePage() {
   const handleGenerateBrief = () => {
     setGeneratedReport({
       generatedAt: new Date().toISOString(),
-      title: 'CLIMATRUST Automated Multi-Hazard AI Synthesis (Demonstration Output)',
+      title: 'CLIMATRUST Arab Region Multi-Hazard AI Synthesis (Demonstration Output)',
       bullets: [
-        'Primary Anomaly: North Atlantic baroclinic pressure gradient remains 2.8 sigma below climatology (Score 84/100, Confidence 91%).',
-        'Hydrological Escalation: Peninsular Malaysia basin saturation triggers Critical Flood Susceptibility (Score 89/100).',
-        'Heat & Fire Outlook: Gran Chaco vapor pressure deficit warrants 96-hour elevated fire-weather readiness (Score 76/100).',
-        'Disclaimer: Results shown here are pre-computed demonstration outputs illustrating frontend AI reporting workflows.',
+        'Primary Anomaly: Arabian Sea & Dhofar coastal moisture anomaly remains 2.6 sigma above climatology (Score 86/100, Confidence 90%).',
+        'Hydrological Escalation: Khartoum & Blue Nile floodplain saturation triggers Critical Riverbank Readiness (Score 88/100).',
+        'Fire-Weather Outlook: Kabylie & Rif vapor pressure deficit warrants 72-hour wildfire watch (Score 74/100).',
+        'Disclaimer: Results shown here are pre-computed demonstration outputs illustrating frontend AI reporting workflows across the 22 Arab countries.',
       ],
     });
   };
